@@ -2,8 +2,6 @@ namespace StripeRequest.TestHelpers
 
 open FunStripe
 open System.Text.Json.Serialization
-open Stripe.ConfirmationToken
-open Stripe.IssuingCard
 open Stripe.IssuingPersonalizationDesign
 open Stripe.PaymentMethod
 open Stripe.Terminal
@@ -11,7 +9,7 @@ open Stripe.TestHelpers
 open Stripe.Treasury
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module TestHelpersConfirmationTokens =
 
     type Create'PaymentMethodDataAcssDebit =
@@ -1030,6 +1028,7 @@ module TestHelpersCustomersFundCashBalance =
 
     type FundCashBalanceOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Customer: string
             /// Amount to be used for this test cash balance transaction. A positive integer representing how much to fund in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to fund $1.00 or 100 to fund ¥100, a zero-decimal currency).
@@ -1056,7 +1055,7 @@ module TestHelpersCustomersFundCashBalance =
                 Reference = reference
             }
 
-    ///<p>Create an incoming testmode bank transfer</p>
+    ///<p>Create a test incoming bank transfer</p>
     let FundCashBalance settings (options: FundCashBalanceOptions) =
         $"/v1/test_helpers/customers/{options.Customer}/fund_cash_balance"
         |> RestApi.postAsync<_, CustomerCashBalanceTransaction> settings (Map.empty) options
@@ -2215,6 +2214,7 @@ module TestHelpersIssuingAuthorizationsCapture =
 
     type CaptureOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -2250,6 +2250,7 @@ module TestHelpersIssuingAuthorizationsExpire =
 
     type ExpireOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// Specifies which fields in the response should be expanded.
@@ -2447,6 +2448,7 @@ module TestHelpersIssuingAuthorizationsFinalizeAmount =
 
     type FinalizeAmountOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// Specifies which fields in the response should be expanded.
@@ -2482,6 +2484,7 @@ module TestHelpersIssuingAuthorizationsFraudChallengesRespond =
 
     type RespondOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// Whether to simulate the user confirming that the transaction was legitimate (true) or telling Stripe that it was fraudulent (false).
@@ -2509,6 +2512,7 @@ module TestHelpersIssuingAuthorizationsIncrement =
 
     type IncrementOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// Specifies which fields in the response should be expanded.
@@ -2540,6 +2544,7 @@ module TestHelpersIssuingAuthorizationsReverse =
 
     type ReverseOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Authorization: string
             /// Specifies which fields in the response should be expanded.
@@ -2567,6 +2572,7 @@ module TestHelpersIssuingCardsShippingDeliver =
 
     type DeliverCardOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Card: string
             /// Specifies which fields in the response should be expanded.
@@ -2590,6 +2596,7 @@ module TestHelpersIssuingCardsShippingFail =
 
     type FailCardOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Card: string
             /// Specifies which fields in the response should be expanded.
@@ -2613,6 +2620,7 @@ module TestHelpersIssuingCardsShippingReturn =
 
     type ReturnCardOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Card: string
             /// Specifies which fields in the response should be expanded.
@@ -2636,6 +2644,7 @@ module TestHelpersIssuingCardsShippingShip =
 
     type ShipCardOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Card: string
             /// Specifies which fields in the response should be expanded.
@@ -2659,6 +2668,7 @@ module TestHelpersIssuingCardsShippingSubmit =
 
     type SubmitCardOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Card: string
             /// Specifies which fields in the response should be expanded.
@@ -2682,6 +2692,7 @@ module TestHelpersIssuingPersonalizationDesignsActivate =
 
     type ActivateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             PersonalizationDesign: string
             /// Specifies which fields in the response should be expanded.
@@ -2705,6 +2716,7 @@ module TestHelpersIssuingPersonalizationDesignsDeactivate =
 
     type DeactivateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             PersonalizationDesign: string
             /// Specifies which fields in the response should be expanded.
@@ -2764,6 +2776,7 @@ module TestHelpersIssuingPersonalizationDesignsReject =
 
     type RejectOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             PersonalizationDesign: string
             /// Specifies which fields in the response should be expanded.
@@ -4163,6 +4176,7 @@ module TestHelpersIssuingTransactionsRefund =
 
     type RefundOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Transaction: string
             /// Specifies which fields in the response should be expanded.
@@ -4190,6 +4204,7 @@ module TestHelpersRefundsExpire =
 
     type ExpireOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Refund: string
             /// Specifies which fields in the response should be expanded.
@@ -4269,6 +4284,7 @@ module TestHelpersTerminalReadersPresentPaymentMethod =
 
     type PresentPaymentMethodOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Simulated on-reader tip amount.
@@ -4316,6 +4332,7 @@ module TestHelpersTerminalReadersSucceedInputCollection =
 
     type SucceedInputCollectionOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -4343,6 +4360,7 @@ module TestHelpersTerminalReadersTimeoutInputCollection =
 
     type TimeoutInputCollectionOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -4415,8 +4433,11 @@ module TestHelpersTestClocks =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          TestClock: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            TestClock: string
+        }
 
     type DeleteOptions with
         static member New(testClock: string) =
@@ -4429,6 +4450,7 @@ module TestHelpersTestClocks =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             TestClock: string
         }
@@ -4466,6 +4488,7 @@ module TestHelpersTestClocksAdvance =
 
     type AdvanceOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             TestClock: string
             /// Specifies which fields in the response should be expanded.
@@ -4506,21 +4529,58 @@ module TestHelpersTreasuryInboundTransfersFail =
         | NoAccount
         | Other
 
+    type Fail'FailureDetailsNetworkDetailsAch =
+        {
+            /// NACHA ACH return code.
+            [<Config.Form>]
+            ReturnCode: string option
+        }
+
+    type Fail'FailureDetailsNetworkDetailsAch with
+        static member New(?returnCode: string) =
+            {
+                ReturnCode = returnCode
+            }
+
+    type Fail'FailureDetailsNetworkDetailsType = | Ach
+
+    type Fail'FailureDetailsNetworkDetails =
+        {
+            /// ACH network failure details.
+            [<Config.Form>]
+            Ach: Fail'FailureDetailsNetworkDetailsAch option
+            /// The network used to transfer funds.
+            [<Config.Form>]
+            Type: Fail'FailureDetailsNetworkDetailsType option
+        }
+
+    type Fail'FailureDetailsNetworkDetails with
+        static member New(?ach: Fail'FailureDetailsNetworkDetailsAch, ?type': Fail'FailureDetailsNetworkDetailsType) =
+            {
+                Ach = ach
+                Type = type'
+            }
+
     type Fail'FailureDetails =
         {
             /// Reason for the failure.
             [<Config.Form>]
             Code: Fail'FailureDetailsCode option
+            /// Network specific details for the failure.
+            [<Config.Form>]
+            NetworkDetails: Fail'FailureDetailsNetworkDetails option
         }
 
     type Fail'FailureDetails with
-        static member New(?code: Fail'FailureDetailsCode) =
+        static member New(?code: Fail'FailureDetailsCode, ?networkDetails: Fail'FailureDetailsNetworkDetails) =
             {
                 Code = code
+                NetworkDetails = networkDetails
             }
 
     type FailOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4539,30 +4599,99 @@ module TestHelpersTreasuryInboundTransfersFail =
                 FailureDetails = failureDetails
             }
 
-    ///<p>Transitions a test mode created InboundTransfer to the <code>failed</code> status. The InboundTransfer must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>InboundTransfer</code> to the <code>failed</code> status. The <code>InboundTransfer</code> must already be in the <code>processing</code> state.</p>
     let Fail settings (options: FailOptions) =
         $"/v1/test_helpers/treasury/inbound_transfers/{options.Id}/fail"
         |> RestApi.postAsync<_, TreasuryInboundTransfer> settings (Map.empty) options
 
 module TestHelpersTreasuryInboundTransfersReturn =
 
+    type ReturnInboundTransfer'FailureDetailsCode =
+        | AccountClosed
+        | AccountFrozen
+        | BankAccountRestricted
+        | BankOwnershipChanged
+        | DebitNotAuthorized
+        | IncorrectAccountHolderAddress
+        | IncorrectAccountHolderName
+        | IncorrectAccountHolderTaxId
+        | InsufficientFunds
+        | InvalidAccountNumber
+        | InvalidCurrency
+        | NoAccount
+        | Other
+
+    type ReturnInboundTransfer'FailureDetailsNetworkDetailsAch =
+        {
+            /// NACHA ACH return code.
+            [<Config.Form>]
+            ReturnCode: string option
+        }
+
+    type ReturnInboundTransfer'FailureDetailsNetworkDetailsAch with
+        static member New(?returnCode: string) =
+            {
+                ReturnCode = returnCode
+            }
+
+    type ReturnInboundTransfer'FailureDetailsNetworkDetailsType = | Ach
+
+    type ReturnInboundTransfer'FailureDetailsNetworkDetails =
+        {
+            /// ACH network failure details.
+            [<Config.Form>]
+            Ach: ReturnInboundTransfer'FailureDetailsNetworkDetailsAch option
+            /// The network used to transfer funds.
+            [<Config.Form>]
+            Type: ReturnInboundTransfer'FailureDetailsNetworkDetailsType option
+        }
+
+    type ReturnInboundTransfer'FailureDetailsNetworkDetails with
+        static member New(?ach: ReturnInboundTransfer'FailureDetailsNetworkDetailsAch, ?type': ReturnInboundTransfer'FailureDetailsNetworkDetailsType) =
+            {
+                Ach = ach
+                Type = type'
+            }
+
+    type ReturnInboundTransfer'FailureDetails =
+        {
+            /// Reason for the failure.
+            [<Config.Form>]
+            Code: ReturnInboundTransfer'FailureDetailsCode option
+            /// Network specific details for the failure.
+            [<Config.Form>]
+            NetworkDetails: ReturnInboundTransfer'FailureDetailsNetworkDetails option
+        }
+
+    type ReturnInboundTransfer'FailureDetails with
+        static member New(?code: ReturnInboundTransfer'FailureDetailsCode, ?networkDetails: ReturnInboundTransfer'FailureDetailsNetworkDetails) =
+            {
+                Code = code
+                NetworkDetails = networkDetails
+            }
+
     type ReturnInboundTransferOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
             [<Config.Form>]
             Expand: string list option
+            /// Details about a returned InboundTransfer.
+            [<Config.Form>]
+            FailureDetails: ReturnInboundTransfer'FailureDetails option
         }
 
     type ReturnInboundTransferOptions with
-        static member New(id: string, ?expand: string list) =
+        static member New(id: string, ?expand: string list, ?failureDetails: ReturnInboundTransfer'FailureDetails) =
             {
                 Id = id
                 Expand = expand
+                FailureDetails = failureDetails
             }
 
-    ///<p>Marks the test mode InboundTransfer object as returned and links the InboundTransfer to a ReceivedDebit. The InboundTransfer must already be in the <code>succeeded</code> state.</p>
+    ///<p>Marks the test <code>InboundTransfer</code> object as returned and links the <code>InboundTransfer</code> to a <code>ReceivedDebit</code>. The <code>InboundTransfer</code> must already be in the <code>succeeded</code> state.</p>
     let ReturnInboundTransfer settings (options: ReturnInboundTransferOptions) =
         $"/v1/test_helpers/treasury/inbound_transfers/{options.Id}/return"
         |> RestApi.postAsync<_, TreasuryInboundTransfer> settings (Map.empty) options
@@ -4571,6 +4700,7 @@ module TestHelpersTreasuryInboundTransfersSucceed =
 
     type SucceedOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4585,7 +4715,7 @@ module TestHelpersTreasuryInboundTransfersSucceed =
                 Expand = expand
             }
 
-    ///<p>Transitions a test mode created InboundTransfer to the <code>succeeded</code> status. The InboundTransfer must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>InboundTransfer</code> to the <code>succeeded</code> status. The <code>InboundTransfer</code> must already be in the <code>processing</code> state.</p>
     let Succeed settings (options: SucceedOptions) =
         $"/v1/test_helpers/treasury/inbound_transfers/{options.Id}/succeed"
         |> RestApi.postAsync<_, TreasuryInboundTransfer> settings (Map.empty) options
@@ -4653,6 +4783,7 @@ module TestHelpersTreasuryOutboundPayments =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4671,7 +4802,7 @@ module TestHelpersTreasuryOutboundPayments =
                 Expand = expand
             }
 
-    ///<p>Updates a test mode created OutboundPayment with tracking details. The OutboundPayment must not be cancelable, and cannot be in the <code>canceled</code> or <code>failed</code> states.</p>
+    ///<p>Updates a test <code>OutboundPayment</code> with tracking details. The <code>OutboundPayment</code> must not be cancelable, and can’t be in the <code>canceled</code> or <code>failed</code> states.</p>
     let Update settings (options: UpdateOptions) =
         $"/v1/test_helpers/treasury/outbound_payments/{options.Id}"
         |> RestApi.postAsync<_, TreasuryOutboundPayment> settings (Map.empty) options
@@ -4680,6 +4811,7 @@ module TestHelpersTreasuryOutboundPaymentsFail =
 
     type FailOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4694,7 +4826,7 @@ module TestHelpersTreasuryOutboundPaymentsFail =
                 Expand = expand
             }
 
-    ///<p>Transitions a test mode created OutboundPayment to the <code>failed</code> status. The OutboundPayment must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundPayment</code> to the <code>failed</code> status. The <code>OutboundPayment</code> must already be in the <code>processing</code> state.</p>
     let Fail settings (options: FailOptions) =
         $"/v1/test_helpers/treasury/outbound_payments/{options.Id}/fail"
         |> RestApi.postAsync<_, TreasuryOutboundPayment> settings (Map.empty) options
@@ -4703,6 +4835,7 @@ module TestHelpersTreasuryOutboundPaymentsPost =
 
     type PostOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4717,7 +4850,7 @@ module TestHelpersTreasuryOutboundPaymentsPost =
                 Expand = expand
             }
 
-    ///<p>Transitions a test mode created OutboundPayment to the <code>posted</code> status. The OutboundPayment must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundPayment</code> to the <code>posted</code> status. The <code>OutboundPayment</code> must already be in the <code>processing</code> state.</p>
     let Post settings (options: PostOptions) =
         $"/v1/test_helpers/treasury/outbound_payments/{options.Id}/post"
         |> RestApi.postAsync<_, TreasuryOutboundPayment> settings (Map.empty) options
@@ -4751,6 +4884,7 @@ module TestHelpersTreasuryOutboundPaymentsReturn =
 
     type ReturnOutboundPaymentOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Specifies which fields in the response should be expanded.
@@ -4769,7 +4903,7 @@ module TestHelpersTreasuryOutboundPaymentsReturn =
                 ReturnedDetails = returnedDetails
             }
 
-    ///<p>Transitions a test mode created OutboundPayment to the <code>returned</code> status. The OutboundPayment must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundPayment</code> to the <code>returned</code> status. The <code>OutboundPayment</code> must already be in the <code>posted</code> state.</p>
     let ReturnOutboundPayment settings (options: ReturnOutboundPaymentOptions) =
         $"/v1/test_helpers/treasury/outbound_payments/{options.Id}/return"
         |> RestApi.postAsync<_, TreasuryOutboundPayment> settings (Map.empty) options
@@ -4837,6 +4971,7 @@ module TestHelpersTreasuryOutboundTransfers =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             OutboundTransfer: string
             /// Specifies which fields in the response should be expanded.
@@ -4855,7 +4990,7 @@ module TestHelpersTreasuryOutboundTransfers =
                 Expand = expand
             }
 
-    ///<p>Updates a test mode created OutboundTransfer with tracking details. The OutboundTransfer must not be cancelable, and cannot be in the <code>canceled</code> or <code>failed</code> states.</p>
+    ///<p>Updates a test <code>OutboundTransfer</code> with tracking details. The <code>OutboundTransfer</code> must not be cancelable, and can’t be in the <code>canceled</code> or <code>failed</code> states.</p>
     let Update settings (options: UpdateOptions) =
         $"/v1/test_helpers/treasury/outbound_transfers/{options.OutboundTransfer}"
         |> RestApi.postAsync<_, TreasuryOutboundTransfer> settings (Map.empty) options
@@ -4864,6 +4999,7 @@ module TestHelpersTreasuryOutboundTransfersFail =
 
     type FailOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             OutboundTransfer: string
             /// Specifies which fields in the response should be expanded.
@@ -4878,7 +5014,7 @@ module TestHelpersTreasuryOutboundTransfersFail =
                 Expand = expand
             }
 
-    ///<p>Transitions a test mode created OutboundTransfer to the <code>failed</code> status. The OutboundTransfer must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundTransfer</code> to the <code>failed</code> status. The <code>OutboundTransfer</code> must already be in the <code>processing</code> state.</p>
     let Fail settings (options: FailOptions) =
         $"/v1/test_helpers/treasury/outbound_transfers/{options.OutboundTransfer}/fail"
         |> RestApi.postAsync<_, TreasuryOutboundTransfer> settings (Map.empty) options
@@ -4887,6 +5023,7 @@ module TestHelpersTreasuryOutboundTransfersPost =
 
     type PostOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             OutboundTransfer: string
             /// Specifies which fields in the response should be expanded.
@@ -4901,7 +5038,7 @@ module TestHelpersTreasuryOutboundTransfersPost =
                 Expand = expand
             }
 
-    ///<p>Transitions a test mode created OutboundTransfer to the <code>posted</code> status. The OutboundTransfer must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundTransfer</code> to the <code>posted</code> status. The <code>OutboundTransfer</code> must already be in the <code>processing</code> state.</p>
     let Post settings (options: PostOptions) =
         $"/v1/test_helpers/treasury/outbound_transfers/{options.OutboundTransfer}/post"
         |> RestApi.postAsync<_, TreasuryOutboundTransfer> settings (Map.empty) options
@@ -4935,6 +5072,7 @@ module TestHelpersTreasuryOutboundTransfersReturn =
 
     type ReturnOutboundTransferOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             OutboundTransfer: string
             /// Specifies which fields in the response should be expanded.
@@ -4953,7 +5091,7 @@ module TestHelpersTreasuryOutboundTransfersReturn =
                 ReturnedDetails = returnedDetails
             }
 
-    ///<p>Transitions a test mode created OutboundTransfer to the <code>returned</code> status. The OutboundTransfer must already be in the <code>processing</code> state.</p>
+    ///<p>Transitions a test <code>OutboundTransfer</code> to the <code>returned</code> status. The <code>OutboundTransfer</code> must already be in the <code>posted</code> state.</p>
     let ReturnOutboundTransfer settings (options: ReturnOutboundTransferOptions) =
         $"/v1/test_helpers/treasury/outbound_transfers/{options.OutboundTransfer}/return"
         |> RestApi.postAsync<_, TreasuryOutboundTransfer> settings (Map.empty) options
@@ -5042,7 +5180,7 @@ module TestHelpersTreasuryReceivedCredits =
                 InitiatingPaymentMethodDetails = initiatingPaymentMethodDetails
             }
 
-    ///<p>Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party. In live mode, you can’t directly create ReceivedCredits initiated by third parties.</p>
+    ///<p>Simulates a test <code>ReceivedCredit</code> initiated by a third party. In live mode, you can’t directly create <code>ReceivedCredit</code> objects initiated by third parties.</p>
     let Create settings (options: CreateOptions) =
         $"/v1/test_helpers/treasury/received_credits"
         |> RestApi.postAsync<_, TreasuryReceivedCredit> settings (Map.empty) options
@@ -5128,7 +5266,7 @@ module TestHelpersTreasuryReceivedDebits =
                 InitiatingPaymentMethodDetails = initiatingPaymentMethodDetails
             }
 
-    ///<p>Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party. In live mode, you can’t directly create ReceivedDebits initiated by third parties.</p>
+    ///<p>Simulates a test <code>ReceivedDebit</code> initiated by a third party. In live mode, you can’t directly create <code>ReceivedDebit</code> objects initiated by third parties.</p>
     let Create settings (options: CreateOptions) =
         $"/v1/test_helpers/treasury/received_debits"
         |> RestApi.postAsync<_, TreasuryReceivedDebit> settings (Map.empty) options
