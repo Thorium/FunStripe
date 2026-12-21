@@ -6,7 +6,7 @@ open Stripe.PaymentMethod
 open Stripe.SourceTransaction
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module Sources =
 
     type Create'Flow =
@@ -423,6 +423,7 @@ module Sources =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Source: string
         }
@@ -731,6 +732,7 @@ module Sources =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Source: string
             /// Amount associated with the source.
@@ -795,6 +797,7 @@ module SourcesSourceTransactions =
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
             [<Config.Query>]
             Limit: int option
+            /// The ID of the source.
             [<Config.Path>]
             Source: string
             /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.

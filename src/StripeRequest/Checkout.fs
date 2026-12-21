@@ -6,7 +6,7 @@ open Stripe.Checkout
 open Stripe.PaymentMethod
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module CheckoutSessions =
 
     type ListOptions =
@@ -167,7 +167,12 @@ module CheckoutSessions =
         | Upi
         | UsBankAccount
         | WechatPay
+        | Wero
         | Zip
+
+    type Create'AutomaticTaxAddressCollectionPrecision =
+        | Full
+        | Minimal
 
     type Create'AutomaticTaxLiabilityType =
         | Account
@@ -192,6 +197,11 @@ module CheckoutSessions =
 
     type Create'AutomaticTax =
         {
+            /// Controls how much address information Checkout collects when [automatic_tax](https://stripe.com/docs/api/checkout/sessions/object#checkout_session_object-automatic_tax-enabled) is enabled.
+            /// Defaults to `full`, which collects the address fields needed for the most accurate tax calculation. Set to `minimal` to collect only the fields required for tax in the buyer's country, accepting potentially less precise tax calculation in exchange for a streamlined form.
+            /// Only honored when `automatic_tax.enabled` is `true`, `billing_address_collection` is `auto`, the resolved tax address source is the session billing address, and `ui_mode` is `form`.
+            [<Config.Form>]
+            AddressCollectionPrecision: Create'AutomaticTaxAddressCollectionPrecision option
             /// Set to `true` to [calculate tax automatically](https://docs.stripe.com/tax) using the customer's location.
             /// Enabling this parameter causes Checkout to collect any billing address information necessary for tax calculation.
             [<Config.Form>]
@@ -202,8 +212,9 @@ module CheckoutSessions =
         }
 
     type Create'AutomaticTax with
-        static member New(?enabled: bool, ?liability: Create'AutomaticTaxLiability) =
+        static member New(?addressCollectionPrecision: Create'AutomaticTaxAddressCollectionPrecision, ?enabled: bool, ?liability: Create'AutomaticTaxLiability) =
             {
+                AddressCollectionPrecision = addressCollectionPrecision
                 Enabled = enabled
                 Liability = liability
             }
@@ -707,6 +718,7 @@ module CheckoutSessions =
         | Upi
         | UsBankAccount
         | WechatPay
+        | Wero
         | Zip
 
     type Create'InvoiceCreationInvoiceDataCustomFields =
@@ -847,7 +859,7 @@ module CheckoutSessions =
 
     type Create'LineItemsPriceDataProductDataTaxDetails =
         {
-            /// A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            /// A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             [<Config.Form>]
             PerformanceLocation: string option
             /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
@@ -941,7 +953,7 @@ module CheckoutSessions =
             /// The recurring components of a price such as `interval` and `interval_count`.
             [<Config.Form>]
             Recurring: Create'LineItemsPriceDataRecurring option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Create'LineItemsPriceDataTaxBehavior option
             /// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
@@ -975,7 +987,7 @@ module CheckoutSessions =
             /// The ID of the [Price](https://docs.stripe.com/api/prices) or [Plan](https://docs.stripe.com/api/plans) object. One of `price` or `price_data` is required.
             [<Config.Form>]
             Price: string option
-            /// Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline. One of `price` or `price_data` is required.
+            /// Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline, for [dynamic pricing](https://docs.stripe.com/products-prices/how-products-and-prices-work#inline-pricing) when the amount isn't known ahead of time. One of `price` or `price_data` is required when creating a new line item.
             [<Config.Form>]
             PriceData: Create'LineItemsPriceData option
             /// The quantity of the line item being purchased. Quantity should not be defined when `recurring.usage_type=metered`.
@@ -998,6 +1010,7 @@ module CheckoutSessions =
             }
 
     type Create'Locale =
+        | Ar
         | Auto
         | Bg
         | Cs
@@ -1013,6 +1026,8 @@ module CheckoutSessions =
         | Fil
         | Fr
         | [<JsonPropertyName("fr-CA")>] FrCA
+        | He
+        | [<JsonPropertyName("hi-IN")>] HiIN
         | Hr
         | Hu
         | Id
@@ -1652,6 +1667,10 @@ module CheckoutSessions =
             /// Additional fields for Mandate creation
             [<Config.Form>]
             MandateOptions: Create'PaymentMethodOptionsBlikMandateOptions option
+            /// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+            /// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+            /// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+            /// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
             [<Config.Form>]
             SetupFutureUsage: Create'PaymentMethodOptionsBlikSetupFutureUsage option
         }
@@ -2600,7 +2619,7 @@ module CheckoutSessions =
             /// Determines if the amount includes the IOF tax. Defaults to `never`.
             [<Config.Form>]
             AmountIncludesIof: Create'PaymentMethodOptionsPixAmountIncludesIof option
-            /// The number of seconds (between 10 and 1209600) after which Pix payment will expire. Defaults to 86400 seconds.
+            /// The number of seconds after PaymentIntent confirmation when the Pix expires (between 60 and 1209600, inclusive). If unspecified, defaults to 14400 seconds (4 hours).
             [<Config.Form>]
             ExpiresAfterSeconds: int option
             /// Additional fields for mandate creation.
@@ -3762,6 +3781,23 @@ module CheckoutSessions =
                 Type = type'
             }
 
+    type Create'SubscriptionDataInvoiceSettingsCustomFields =
+        {
+            /// The name of the custom field. This may be up to 40 characters.
+            [<Config.Form>]
+            Name: string option
+            /// The value of the custom field. This may be up to 140 characters.
+            [<Config.Form>]
+            Value: string option
+        }
+
+    type Create'SubscriptionDataInvoiceSettingsCustomFields with
+        static member New(?name: string, ?value: string) =
+            {
+                Name = name
+                Value = value
+            }
+
     type Create'SubscriptionDataInvoiceSettingsIssuerType =
         | Account
         | Self
@@ -3785,14 +3821,30 @@ module CheckoutSessions =
 
     type Create'SubscriptionDataInvoiceSettings =
         {
+            /// The account tax IDs associated with the subscription. Will be set on invoices generated by the subscription.
+            [<Config.Form>]
+            AccountTaxIds: Choice<string list,string> option
+            /// A list of up to 4 custom fields to be displayed on the invoice.
+            [<Config.Form>]
+            CustomFields: Choice<Create'SubscriptionDataInvoiceSettingsCustomFields list,string> option
+            /// An arbitrary string attached to the object. Often useful for displaying to users.
+            [<Config.Form>]
+            Description: string option
+            /// Footer to be displayed on the invoice.
+            [<Config.Form>]
+            Footer: string option
             /// The connected account that issues the invoice. The invoice is presented with the branding and support information of the specified account.
             [<Config.Form>]
             Issuer: Create'SubscriptionDataInvoiceSettingsIssuer option
         }
 
     type Create'SubscriptionDataInvoiceSettings with
-        static member New(?issuer: Create'SubscriptionDataInvoiceSettingsIssuer) =
+        static member New(?accountTaxIds: Choice<string list,string>, ?customFields: Choice<Create'SubscriptionDataInvoiceSettingsCustomFields list,string>, ?description: string, ?footer: string, ?issuer: Create'SubscriptionDataInvoiceSettingsIssuer) =
             {
+                AccountTaxIds = accountTaxIds
+                CustomFields = customFields
+                Description = description
+                Footer = footer
                 Issuer = issuer
             }
 
@@ -3873,7 +3925,7 @@ module CheckoutSessions =
 
     type Create'SubscriptionData =
         {
-            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
             [<Config.Form>]
             ApplicationFeePercent: decimal option
             /// A future timestamp to anchor the subscription's billing cycle for new subscriptions.
@@ -4038,7 +4090,7 @@ module CheckoutSessions =
             /// Configure fields for the Checkout Session to gather active consent from customers.
             [<Config.Form>]
             ConsentCollection: Create'ConsentCollection option
-            /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). Required in `setup` mode when `payment_method_types` is not set.
+            /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). Required in `setup` mode when `allowed_payment_method_types` is not set.
             [<Config.Form>]
             Currency: IsoTypes.IsoCurrencyCode option
             /// Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
@@ -4178,7 +4230,8 @@ module CheckoutSessions =
             /// Describes the type of transaction being performed by Checkout in order
             /// to customize relevant text on the page, such as the submit button.
             /// `submit_type` can only be specified on Checkout Sessions in
-            /// `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+            /// `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+            /// `payment` mode sessions and `subscribe` for `subscription` mode sessions.
             /// You can't set this parameter if `ui_mode` is `elements`.
             [<Config.Form>]
             SubmitType: Create'SubmitType option
@@ -4264,6 +4317,7 @@ module CheckoutSessions =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Session: string
         }
@@ -4361,7 +4415,7 @@ module CheckoutSessions =
 
     type Update'LineItemsPriceDataProductDataTaxDetails =
         {
-            /// A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            /// A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             [<Config.Form>]
             PerformanceLocation: string option
             /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
@@ -4455,7 +4509,7 @@ module CheckoutSessions =
             /// The recurring components of a price such as `interval` and `interval_count`.
             [<Config.Form>]
             Recurring: Update'LineItemsPriceDataRecurring option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Update'LineItemsPriceDataTaxBehavior option
             /// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
@@ -4492,7 +4546,7 @@ module CheckoutSessions =
             /// The ID of the [Price](https://docs.stripe.com/api/prices). One of `price` or `price_data` is required when creating a new line item.
             [<Config.Form>]
             Price: string option
-            /// Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline. One of `price` or `price_data` is required when creating a new line item.
+            /// Data used to generate a new [Price](https://docs.stripe.com/api/prices) object inline, for [dynamic pricing](https://docs.stripe.com/products-prices/how-products-and-prices-work#inline-pricing) when the amount isn't known ahead of time. One of `price` or `price_data` is required when creating a new line item.
             [<Config.Form>]
             PriceData: Update'LineItemsPriceData option
             /// The quantity of the line item being purchased. Quantity should not be defined when `recurring.usage_type=metered`.
@@ -4513,6 +4567,49 @@ module CheckoutSessions =
                 PriceData = priceData
                 Quantity = quantity
                 TaxRates = taxRates
+            }
+
+    type Update'PaymentIntentDataSetupFutureUsage =
+        | OffSession
+        | OnSession
+
+    type Update'PaymentIntentData =
+        {
+            /// An arbitrary string attached to the object. Often useful for displaying to users. Pass an empty string to clear a previously configured value.
+            [<Config.Form>]
+            Description: Choice<string,string> option
+            /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
+            [<Config.Form>]
+            Metadata: Map<string, string> option
+            /// Indicates that you intend to [make future payments](https://docs.stripe.com/payments/payment-intents#future-usage) with the payment method collected by this Checkout Session.
+            /// When setting this to `on_session`, Checkout will show a notice to the customer that their payment details will be saved.
+            /// When setting this to `off_session`, Checkout will show a notice to the customer that their payment details will be saved and used for future payments.
+            /// If a Customer has been provided or Checkout creates a new Customer, Checkout will attach the payment method to the Customer.
+            /// If Checkout does not create a Customer, the payment method is not attached to a Customer. To reuse the payment method, you can retrieve it from the Checkout Session's PaymentIntent.
+            /// When processing card payments, Checkout also uses `setup_future_usage` to dynamically optimize your payment flow and comply with regional legislation and network rules, such as SCA.
+            /// You must wrap any Checkout Session update that mutates `setup_future_usage` in [`runServerUpdate`](/js/custom_checkout/run_server_update) and await it before continuing with the payment.
+            /// Pass an empty string to remove a previously supplied configuration.
+            [<Config.Form>]
+            SetupFutureUsage: Update'PaymentIntentDataSetupFutureUsage option
+            /// Text that appears on the customer's statement as the statement descriptor for a non-card charge. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors).
+            /// Setting this value for a card charge returns an error. For card charges, set the [statement_descriptor_suffix](https://docs.stripe.com/get-started/account/statement-descriptors#dynamic) instead.
+            /// Pass an empty string to clear a previously configured value.
+            [<Config.Form>]
+            StatementDescriptor: Choice<string,string> option
+            /// Provides information about a card charge. Concatenated to the account's [statement descriptor prefix](https://docs.stripe.com/get-started/account/statement-descriptors#static) to form the complete statement descriptor that appears on the customer's statement.
+            /// Pass an empty string to clear a previously configured value.
+            [<Config.Form>]
+            StatementDescriptorSuffix: Choice<string,string> option
+        }
+
+    type Update'PaymentIntentData with
+        static member New(?description: Choice<string,string>, ?metadata: Map<string, string>, ?setupFutureUsage: Update'PaymentIntentDataSetupFutureUsage, ?statementDescriptor: Choice<string,string>, ?statementDescriptorSuffix: Choice<string,string>) =
+            {
+                Description = description
+                Metadata = metadata
+                SetupFutureUsage = setupFutureUsage
+                StatementDescriptor = statementDescriptor
+                StatementDescriptorSuffix = statementDescriptorSuffix
             }
 
     type Update'ShippingOptionsShippingRateDataDeliveryEstimateMaximumUnit =
@@ -4664,6 +4761,7 @@ module CheckoutSessions =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Session: string
             /// Information about the customer collected within the Checkout Session. Can only be set when updating `embedded_page` or `elements` sessions.
@@ -4684,19 +4782,24 @@ module CheckoutSessions =
             /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
             [<Config.Form>]
             Metadata: Map<string, string> option
+            /// A subset of parameters to apply to the PaymentIntent for Checkout Sessions in `payment` mode.
+            /// You can only update these parameters when `ui_mode` is `elements` and while the session is active. If the PaymentIntent requires customer action or confirmation, updating these parameters abandons the current payment attempt and returns the PaymentIntent to `requires_payment_method`. You can't update these parameters after the PaymentIntent begins processing, requires capture, succeeds, or is canceled.
+            [<Config.Form>]
+            PaymentIntentData: Update'PaymentIntentData option
             /// The shipping rate options to apply to this Session. Up to a maximum of 5.
             [<Config.Form>]
             ShippingOptions: Choice<Update'ShippingOptions list,string> option
         }
 
     type UpdateOptions with
-        static member New(session: string, ?collectedInformation: Update'CollectedInformation, ?expand: string list, ?lineItems: Update'LineItems list, ?metadata: Map<string, string>, ?shippingOptions: Choice<Update'ShippingOptions list,string>) =
+        static member New(session: string, ?collectedInformation: Update'CollectedInformation, ?expand: string list, ?lineItems: Update'LineItems list, ?metadata: Map<string, string>, ?paymentIntentData: Update'PaymentIntentData, ?shippingOptions: Choice<Update'ShippingOptions list,string>) =
             {
                 Session = session
                 CollectedInformation = collectedInformation
                 Expand = expand
                 LineItems = lineItems
                 Metadata = metadata
+                PaymentIntentData = paymentIntentData
                 ShippingOptions = shippingOptions
             }
 
@@ -4707,6 +4810,7 @@ module CheckoutSessions =
         |> RestApi.getAsync<StripeList<CheckoutSession>> settings qs
 
     ///<p>Creates a Checkout Session object.</p>
+    ///<p>Validate requests on your server and protect your application’s Session-creation endpoint with access controls and limits on repeated creation. See <a href="https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements&api-integration=checkout#protect-session-creation">Protect your Session-creation endpoint</a>.</p>
     let Create settings (options: CreateOptions) =
         $"/v1/checkout/sessions"
         |> RestApi.postAsync<_, CheckoutSession> settings (Map.empty) options
@@ -4718,7 +4822,7 @@ module CheckoutSessions =
         |> RestApi.getAsync<CheckoutSession> settings qs
 
     ///<p>Updates a Checkout Session object.</p>
-    ///<p>Related guide: <a href="/payments/advanced/dynamic-updates">Dynamically update a Checkout Session</a></p>
+    ///<p>Related guide: <a href="/payments/checkout/dynamic-updates">Dynamically update a Checkout Session</a></p>
     let Update settings (options: UpdateOptions) =
         $"/v1/checkout/sessions/{options.Session}"
         |> RestApi.postAsync<_, CheckoutSession> settings (Map.empty) options
@@ -4727,6 +4831,7 @@ module CheckoutSessionsExpire =
 
     type ExpireOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Session: string
             /// Specifies which fields in the response should be expanded.
@@ -4760,6 +4865,7 @@ module CheckoutSessionsLineItems =
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
             [<Config.Query>]
             Limit: int option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Session: string
             /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.

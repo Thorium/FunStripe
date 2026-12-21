@@ -2,11 +2,11 @@ namespace StripeRequest.Products
 
 open FunStripe
 open System.Text.Json.Serialization
-open Stripe.Product
+open Stripe.PaymentMethod
 open Stripe.ProductFeature
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module Products =
 
     type ListOptions =
@@ -128,7 +128,7 @@ module Products =
             /// The recurring components of a price such as `interval` and `interval_count`.
             [<Config.Form>]
             Recurring: Create'DefaultPriceDataRecurring option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Create'DefaultPriceDataTaxBehavior option
             /// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required.
@@ -154,14 +154,18 @@ module Products =
 
     type Create'MarketingFeatures =
         {
+            /// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+            [<Config.Form>]
+            LossMessage: Choice<string,string> option
             /// The marketing feature name. Up to 80 characters long.
             [<Config.Form>]
             Name: string option
         }
 
     type Create'MarketingFeatures with
-        static member New(?name: string) =
+        static member New(?lossMessage: Choice<string,string>, ?name: string) =
             {
+                LossMessage = lossMessage
                 Name = name
             }
 
@@ -192,7 +196,7 @@ module Products =
 
     type Create'TaxDetails =
         {
-            /// A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            /// A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             [<Config.Form>]
             PerformanceLocation: string option
             /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
@@ -291,8 +295,11 @@ module Products =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Id: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Id: string
+        }
 
     type DeleteOptions with
         static member New(id: string) =
@@ -305,6 +312,7 @@ module Products =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
         }
@@ -318,14 +326,18 @@ module Products =
 
     type Update'MarketingFeatures =
         {
+            /// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+            [<Config.Form>]
+            LossMessage: Choice<string,string> option
             /// The marketing feature name. Up to 80 characters long.
             [<Config.Form>]
             Name: string option
         }
 
     type Update'MarketingFeatures with
-        static member New(?name: string) =
+        static member New(?lossMessage: Choice<string,string>, ?name: string) =
             {
+                LossMessage = lossMessage
                 Name = name
             }
 
@@ -356,7 +368,7 @@ module Products =
 
     type Update'TaxDetailsTaxDetails =
         {
-            /// A tax location ID. Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+            /// A tax location ID. Depending on the [tax code](/tax/tax-codes), this is required, optional, or not supported.
             [<Config.Form>]
             PerformanceLocation: string option
             /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
@@ -373,6 +385,7 @@ module Products =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Id: string
             /// Whether the product is available for purchase.
@@ -521,6 +534,7 @@ module ProductsFeatures =
             /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
             [<Config.Query>]
             Limit: int option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Product: string
             /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
@@ -540,6 +554,7 @@ module ProductsFeatures =
 
     type CreateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Product: string
             /// The ID of the [Feature](https://docs.stripe.com/api/entitlements/feature) object attached to this product.
@@ -559,10 +574,14 @@ module ProductsFeatures =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Id: string
-          [<Config.Path>]
-          Product: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Id: string
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Product: string
+        }
 
     type DeleteOptions with
         static member New(id: string, product: string) =
