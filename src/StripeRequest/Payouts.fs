@@ -5,7 +5,7 @@ open System.Text.Json.Serialization
 open Stripe.PaymentMethod
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module Payouts =
 
     type ListOptions =
@@ -112,6 +112,7 @@ module Payouts =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Payout: string
         }
@@ -125,6 +126,7 @@ module Payouts =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Payout: string
             /// Specifies which fields in the response should be expanded.
@@ -150,7 +152,7 @@ module Payouts =
         |> RestApi.getAsync<StripeList<Payout>> settings qs
 
     ///<p>To send funds to your own bank account, create a new payout object. Your <a href="#balance">Stripe balance</a> must cover the payout amount. If it doesn’t, you receive an “Insufficient Funds” error.</p>
-    ///<p>If your API key is in test mode, money won’t actually be sent, though every other action occurs as if you’re in live mode.</p>
+    ///<p>If you use a sandbox API key, Stripe doesn’t send money, though every other action occurs as if you’re in live mode.</p>
     ///<p>If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The <a href="/api/balances/object">balance object</a> details available and pending amounts by source type.</p>
     let Create settings (options: CreateOptions) =
         $"/v1/payouts"
@@ -171,6 +173,7 @@ module PayoutsCancel =
 
     type CancelOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Payout: string
             /// Specifies which fields in the response should be expanded.
@@ -194,6 +197,7 @@ module PayoutsReverse =
 
     type ReverseOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Payout: string
             /// Specifies which fields in the response should be expanded.

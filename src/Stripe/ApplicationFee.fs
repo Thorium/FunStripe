@@ -6,7 +6,7 @@ open System
 open Stripe.FeeRefund
 
 /// A list of refunds that have been applied to the fee.
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 type ApplicationFeeRefunds =
     {
         /// Details about each object.
@@ -52,6 +52,10 @@ type PlatformEarningFeeSource with
             Payout = payout
         }
 
+/// When you collect a transaction fee on top of a charge made for your user
+/// (using [Connect](https://docs.stripe.com/connect)), an `Application Fee` object is created in
+/// your account. You can list, retrieve, and refund application fees.
+/// Related guide: [Collecting application fees](https://docs.stripe.com/connect/direct-charges#collect-fees)
 type ApplicationFee =
     {
         /// ID of the Stripe account this fee was taken from.
@@ -74,7 +78,7 @@ type ApplicationFee =
         FeeSource: PlatformEarningFeeSource option
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// ID of the corresponding charge on the platform account, if this fee was the result of a charge using the `destination` parameter.
         OriginatingTransaction: StripeId<Markers.Charge> option

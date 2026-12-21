@@ -6,7 +6,7 @@ open System
 open Stripe.Mandate
 open Stripe.PaymentMethod
 
-[<Struct; System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<Struct; System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 type CheckoutAcssDebitMandateOptionsDefaultFor =
     | Invoice
     | Subscription
@@ -1068,6 +1068,7 @@ module CheckoutSessionLineItems =
     let object = "list"
 
 type CheckoutSessionLocale =
+    | Ar
     | Auto
     | Bg
     | Cs
@@ -1083,6 +1084,8 @@ type CheckoutSessionLocale =
     | Fil
     | Fr
     | [<JsonPropertyName("fr-CA")>] FrCA
+    | He
+    | [<JsonPropertyName("hi-IN")>] HiIN
     | Hr
     | Hu
     | Id
@@ -1509,7 +1512,7 @@ type CheckoutSession =
         InvoiceCreation: PaymentPagesCheckoutSessionInvoiceCreation option
         /// The line items purchased by the customer.
         LineItems: CheckoutSessionLineItems option
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
         Locale: CheckoutSessionLocale option
@@ -1528,7 +1531,7 @@ type CheckoutSession =
         PaymentIntent: StripeId<Markers.PaymentIntent> option
         /// The ID of the Payment Link that created this Session.
         PaymentLink: StripeId<Markers.PaymentLink> option
-        /// Configure whether a Checkout Session should collect a payment method for sessions with mode `payment`. Defaults to `always`.
+        /// Configure whether a Checkout Session should collect a payment method. Can only be set in `subscription` mode. Defaults to `always`.
         PaymentMethodCollection: CheckoutSessionPaymentMethodCollection option
         /// Information about the payment method configuration used for this Checkout session if using dynamic payment methods.
         PaymentMethodConfigurationDetails: PaymentMethodConfigBizPaymentMethodConfigurationDetails option
@@ -1565,7 +1568,8 @@ type CheckoutSession =
         Status: CheckoutSessionStatus option
         /// Describes the type of transaction being performed by Checkout in order to customize
         /// relevant text on the page, such as the submit button. `submit_type` can only be
-        /// specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+        /// specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+        /// `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
         SubmitType: CheckoutSessionSubmitType option
         /// The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
         Subscription: StripeId<Markers.Subscription> option

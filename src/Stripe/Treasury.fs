@@ -3,10 +3,9 @@ namespace Stripe.Treasury
 open System.Text.Json.Serialization
 open FunStripe
 open System
-open Stripe.FundingInstructions
 open Stripe.PaymentMethod
 
-[<Struct; System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<Struct; System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 type InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType =
     | Company
     | Individual
@@ -272,7 +271,7 @@ type ReceivedPaymentMethodDetailsFinancialAccount with
         }
 
 module ReceivedPaymentMethodDetailsFinancialAccount =
-    ///The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+    ///The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
     let network = "stripe"
 
 [<Struct>]
@@ -298,6 +297,7 @@ type TreasuryReceivedCreditsResourceStatusTransitions with
             PostedAt = postedAt
         }
 
+/// Legacy CreditReversals are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Received Credits](https://docs.stripe.com/api/v2/money-management/received-credits?api-version=preview) instead of building a new v1 integration.
 /// You can reverse some [ReceivedCredits](https://docs.stripe.com/api#received_credits) depending on their network and source flow. Reversing a ReceivedCredit leads to the creation of a new object known as a CreditReversal.
 type TreasuryCreditReversal =
     {
@@ -313,7 +313,7 @@ type TreasuryCreditReversal =
         HostedRegulatoryReceiptUrl: string option
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string>
@@ -393,7 +393,7 @@ type TreasuryReceivedDebitsResourceDebitReversalLinkedFlows with
 
 type TreasuryReceivedDebitsResourceStatusTransitions =
     {
-        /// Timestamp describing when the DebitReversal changed status to `completed`.
+        /// Timestamp describing when the DebitReversal reached its final status.
         CompletedAt: DateTime option
     }
 
@@ -403,6 +403,7 @@ type TreasuryReceivedDebitsResourceStatusTransitions with
             CompletedAt = completedAt
         }
 
+/// Legacy DebitReversals are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect).
 /// You can reverse some [ReceivedDebits](https://docs.stripe.com/api#received_debits) depending on their network and source flow. Reversing a ReceivedDebit leads to the creation of a new object known as a DebitReversal.
 type TreasuryDebitReversal =
     {
@@ -420,7 +421,7 @@ type TreasuryDebitReversal =
         Id: string
         /// Other flows linked to a DebitReversal.
         LinkedFlows: TreasuryReceivedDebitsResourceDebitReversalLinkedFlows option
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string>
@@ -765,14 +766,14 @@ type TreasuryFinancialAccountsResourceAbaRecord =
     {
         /// The name of the person or business that owns the bank account.
         AccountHolderName: string
-        /// The account number.
+        /// The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
         AccountNumber: string option
         /// The last four characters of the account number.
         [<JsonPropertyName("account_number_last4")>]
         AccountNumberLast4: string
         /// Name of the bank.
         BankName: string
-        /// Routing number for the account.
+        /// The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
         RoutingNumber: string
     }
 
@@ -867,6 +868,7 @@ type TreasuryFinancialAccountsResourceStatusDetails with
             Closed = closed
         }
 
+/// Legacy FinancialAccounts are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Financial Accounts](https://docs.stripe.com/api/v2/money-management/financial-accounts) instead of building a new v1 integration.
 /// Stripe Treasury for Platforms provides users with a container for money called a FinancialAccount that is separate from their Payments balance.
 /// FinancialAccounts serve as the source and destination of Treasury for Platform’s money movement APIs.
 type TreasuryFinancialAccount =
@@ -884,7 +886,7 @@ type TreasuryFinancialAccount =
         /// Unique identifier for the object.
         Id: string
         IsDefault: bool option
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string> option
@@ -978,16 +980,46 @@ type TreasuryInboundTransfersResourceFailureDetailsCode =
     | NoAccount
     | Other
 
+type TreasurySharedResourceFailureDetailsAch =
+    {
+        /// NACHA ACH return code.
+        ReturnCode: string option
+        /// NACHA ACH return reason.
+        ReturnReason: string option
+    }
+
+type TreasurySharedResourceFailureDetailsAch with
+    static member New(returnCode: string option, returnReason: string option) =
+        {
+            ReturnCode = returnCode
+            ReturnReason = returnReason
+        }
+
+type TreasuryInboundTransfersResourceFailureDetailsResourceNetworkDetails =
+    {
+        /// ACH return details.
+        Ach: TreasurySharedResourceFailureDetailsAch option
+    }
+
+type TreasuryInboundTransfersResourceFailureDetailsResourceNetworkDetails with
+    static member New(ach: TreasurySharedResourceFailureDetailsAch option) =
+        {
+            Ach = ach
+        }
+
 type TreasuryInboundTransfersResourceFailureDetails =
     {
         /// Reason for the failure.
         Code: TreasuryInboundTransfersResourceFailureDetailsCode
+        /// Money movement network-specific details regarding the failure.
+        NetworkDetails: TreasuryInboundTransfersResourceFailureDetailsResourceNetworkDetails option
     }
 
 type TreasuryInboundTransfersResourceFailureDetails with
-    static member New(code: TreasuryInboundTransfersResourceFailureDetailsCode) =
+    static member New(code: TreasuryInboundTransfersResourceFailureDetailsCode, networkDetails: TreasuryInboundTransfersResourceFailureDetailsResourceNetworkDetails option) =
         {
             Code = code
+            NetworkDetails = networkDetails
         }
 
 type TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows =
@@ -1020,6 +1052,7 @@ type TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions wi
             CanceledAt = canceledAt |> Option.flatten
         }
 
+/// Legacy InboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Inbound Transfers](https://docs.stripe.com/api/v2/money-management/inbound-transfers) instead of building a new v1 integration.
 /// Use [InboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers) to add funds to your [FinancialAccount](https://docs.stripe.com/api#financial_accounts) via a PaymentMethod that is owned by you. The funds will be transferred via an ACH debit.
 /// Related guide: [Moving money with Treasury using InboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/into/inbound-transfers)
 type TreasuryInboundTransfer =
@@ -1043,7 +1076,7 @@ type TreasuryInboundTransfer =
         /// Unique identifier for the object.
         Id: string
         LinkedFlows: TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string>
@@ -1233,23 +1266,39 @@ type TreasuryOutboundPaymentsResourceReturnedStatusCode =
     | NoAccount
     | Other
 
+type TreasurySharedResourceFailureDetailsNetworkDetails =
+    {
+        /// ACH return details.
+        Ach: TreasurySharedResourceFailureDetailsAch option
+    }
+
+type TreasurySharedResourceFailureDetailsNetworkDetails with
+    static member New(ach: TreasurySharedResourceFailureDetailsAch option) =
+        {
+            Ach = ach
+        }
+
 type TreasuryOutboundPaymentsResourceReturnedStatus =
     {
         /// Reason for the return.
         Code: TreasuryOutboundPaymentsResourceReturnedStatusCode
+        /// Money movement network-specific details regarding the failure.
+        NetworkDetails: TreasurySharedResourceFailureDetailsNetworkDetails option
         /// The Transaction associated with this object.
         Transaction: StripeId<Markers.TreasuryTransaction>
     }
 
 type TreasuryOutboundPaymentsResourceReturnedStatus with
-    static member New(code: TreasuryOutboundPaymentsResourceReturnedStatusCode, transaction: StripeId<Markers.TreasuryTransaction>) =
+    static member New(code: TreasuryOutboundPaymentsResourceReturnedStatusCode, networkDetails: TreasurySharedResourceFailureDetailsNetworkDetails option, transaction: StripeId<Markers.TreasuryTransaction>) =
         {
             Code = code
+            NetworkDetails = networkDetails
             Transaction = transaction
         }
 
+/// Legacy OutboundPayments are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Payments](https://docs.stripe.com/api/v2/money-management/outbound-payments) instead of building a new v1 integration.
 /// Use [OutboundPayments](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments) to send funds to another party's external bank account or [FinancialAccount](https://docs.stripe.com/api#financial_accounts). To send money to an account belonging to the same user, use an [OutboundTransfer](https://docs.stripe.com/api#outbound_transfers).
-/// Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on test mode objects.
+/// Simulate OutboundPayment state changes with the `/v1/test_helpers/treasury/outbound_payments` endpoints. These methods can only be called on objects in a sandbox.
 /// Related guide: [Moving money with Treasury using OutboundPayment objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-payments)
 type TreasuryOutboundPayment =
     {
@@ -1279,7 +1328,7 @@ type TreasuryOutboundPayment =
         HostedRegulatoryReceiptUrl: string option
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string>
@@ -1464,14 +1513,17 @@ type TreasuryOutboundTransfersResourceReturnedDetails =
     {
         /// Reason for the return.
         Code: TreasuryOutboundTransfersResourceReturnedDetailsCode
+        /// Money movement network-specific details regarding the failure.
+        NetworkDetails: TreasurySharedResourceFailureDetailsNetworkDetails option
         /// The Transaction associated with this object.
         Transaction: StripeId<Markers.TreasuryTransaction>
     }
 
 type TreasuryOutboundTransfersResourceReturnedDetails with
-    static member New(code: TreasuryOutboundTransfersResourceReturnedDetailsCode, transaction: StripeId<Markers.TreasuryTransaction>) =
+    static member New(code: TreasuryOutboundTransfersResourceReturnedDetailsCode, networkDetails: TreasurySharedResourceFailureDetailsNetworkDetails option, transaction: StripeId<Markers.TreasuryTransaction>) =
         {
             Code = code
+            NetworkDetails = networkDetails
             Transaction = transaction
         }
 
@@ -1496,8 +1548,9 @@ type TreasuryOutboundTransfersResourceStatusTransitions with
             ReturnedAt = returnedAt
         }
 
+/// Legacy OutboundTransfers are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Outbound Transfers](https://docs.stripe.com/api/v2/money-management/outbound-transfers?api-version=preview) instead of building a new v1 integration.
 /// Use [OutboundTransfers](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers) to transfer funds from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) to a PaymentMethod belonging to the same entity. To send funds to a different party, use [OutboundPayments](https://docs.stripe.com/api#outbound_payments) instead. You can send funds over ACH rails or through a domestic wire transfer to a user's own external bank account.
-/// Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on test mode objects.
+/// Simulate OutboundTransfer state changes with the `/v1/test_helpers/treasury/outbound_transfers` endpoints. These methods can only be called on objects in a sandbox.
 /// Related guide: [Moving money with Treasury using OutboundTransfer objects](https://docs.stripe.com/docs/treasury/moving-money/financial-accounts/out-of/outbound-transfers)
 type TreasuryOutboundTransfer =
     {
@@ -1522,7 +1575,7 @@ type TreasuryOutboundTransfer =
         HostedRegulatoryReceiptUrl: string option
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
         Metadata: Map<string, string>
@@ -1780,6 +1833,7 @@ module TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMeth
     ///Set when `type` is `balance`.
     let balance = "payments"
 
+/// Legacy ReceivedCredits are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Received Credits](https://docs.stripe.com/api/v2/money-management/received-credits?api-version=preview) instead of building a new v1 integration.
 /// ReceivedCredits represent funds sent to a [FinancialAccount](https://docs.stripe.com/api#financial_accounts) (for example, via ACH or wire). These money movements are not initiated from the FinancialAccount.
 type TreasuryReceivedCredit =
     {
@@ -1802,7 +1856,7 @@ type TreasuryReceivedCredit =
         InitiatingPaymentMethodDetails:
             TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
         LinkedFlows: TreasuryReceivedCreditsResourceLinkedFlows
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// The rails used to send the funds.
         Network: TreasuryReceivedCreditNetwork
@@ -1892,7 +1946,7 @@ type TreasuryReceivedDebitsResourceLinkedFlows =
         InboundTransfer: string option
         /// Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
         IssuingAuthorization: string option
-        /// Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+        /// Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
         IssuingTransaction: string option
         /// Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.
         Payout: string option
@@ -1934,6 +1988,7 @@ type TreasuryReceivedDebitsResourceReversalDetails with
             RestrictedReason = restrictedReason
         }
 
+/// Legacy ReceivedDebits are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Received Debits](https://docs.stripe.com/api/v2/money-management/received-debits?api-version=preview) instead of building a new v1 integration.
 /// ReceivedDebits represent funds pulled from a [FinancialAccount](https://docs.stripe.com/api#financial_accounts). These are not initiated from the FinancialAccount.
 type TreasuryReceivedDebit =
     {
@@ -1956,7 +2011,7 @@ type TreasuryReceivedDebit =
         InitiatingPaymentMethodDetails:
             TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails option
         LinkedFlows: TreasuryReceivedDebitsResourceLinkedFlows
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// The network used for the ReceivedDebit.
         Network: TreasuryReceivedDebitNetwork
@@ -2092,6 +2147,7 @@ type TreasuryTransactionsResourceFlowDetails with
             ReceivedDebit = receivedDebit
         }
 
+/// Legacy TransactionEntries are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Transaction Entries](https://docs.stripe.com/api/v2/money-management/transaction-entries) instead of building a new v1 integration.
 /// TransactionEntries represent individual units of money movements within a single [Transaction](https://docs.stripe.com/api#transactions).
 type TreasuryTransactionEntry =
     {
@@ -2112,7 +2168,7 @@ type TreasuryTransactionEntry =
         FlowType: TreasuryTransactionEntryFlowType
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// The Transaction associated with this object.
         Transaction: StripeId<Markers.TreasuryTransaction>
@@ -2196,6 +2252,7 @@ type TreasuryTransactionsResourceAbstractTransactionResourceStatusTransitions wi
             VoidAt = voidAt
         }
 
+/// Legacy Transactions are part of the v1 version of Treasury for platforms and do not support many of the features introduced in [Treasury for platforms v2](https://docs.stripe.com/treasury/connect). Use [Transactions](https://docs.stripe.com/api/v2/money-management/transactions) instead of building a new v1 integration.
 /// Transactions represent changes to a [FinancialAccount's](https://docs.stripe.com/api#financial_accounts) balance.
 type TreasuryTransaction =
     {
@@ -2220,7 +2277,7 @@ type TreasuryTransaction =
         FlowType: TreasuryTransactionFlowType
         /// Unique identifier for the object.
         Id: string
-        /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+        /// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
         Livemode: bool
         /// Status of the Transaction.
         Status: TreasuryTransactionStatus

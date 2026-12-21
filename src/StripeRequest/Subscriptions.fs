@@ -5,7 +5,7 @@ open System.Text.Json.Serialization
 open Stripe.PaymentMethod
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module Subscriptions =
 
     type ListOptions =
@@ -171,7 +171,7 @@ module Subscriptions =
             /// The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to.
             [<Config.Form>]
             Product: string option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Create'AddInvoiceItemsPriceDataTaxBehavior option
             /// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge or a negative integer representing the amount to credit to the customer.
@@ -626,7 +626,7 @@ module Subscriptions =
             /// The recurring components of a price such as `interval` and `interval_count`.
             [<Config.Form>]
             Recurring: Create'ItemsPriceDataRecurring option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Create'ItemsPriceDataTaxBehavior option
             /// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge.
@@ -1085,7 +1085,7 @@ module Subscriptions =
 
     type Create'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions =
         {
-            /// The number of seconds (between 10 and 1209600) after which Pix payment will expire. Defaults to 86400 seconds.
+            /// The number of seconds after PaymentIntent confirmation when the Pix expires (between 60 and 1209600, inclusive). If unspecified, defaults to 14400 seconds (4 hours).
             [<Config.Form>]
             ExpiresAfterSeconds: int option
             /// Configuration options for setting up a mandate
@@ -1101,11 +1101,11 @@ module Subscriptions =
                 MandateOptions = mandateOptions
             }
 
-    type Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType =
+    type Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType =
         | Fixed
         | Maximum
 
-    type Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions =
+    type Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions =
         {
             /// Amount to be charged for future payments.
             [<Config.Form>]
@@ -1113,7 +1113,7 @@ module Subscriptions =
             /// One of `fixed` or `maximum`. If `fixed`, the `amount` param refers to the exact amount to be charged in future payments. If `maximum`, the amount charged can be up to the value passed for the `amount` param.
             [<Config.Form>]
             AmountType:
-                Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType option
+                Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType option
             /// A description of the mandate or subscription that is meant to be displayed to the customer.
             [<Config.Form>]
             Description: string option
@@ -1122,8 +1122,8 @@ module Subscriptions =
             EndDate: DateTime option
         }
 
-    type Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions with
-        static member New(?amount: int, ?amountType: Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType, ?description: string, ?endDate: DateTime) =
+    type Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions with
+        static member New(?amount: int, ?amountType: Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType, ?description: string, ?endDate: DateTime) =
             {
                 Amount = amount
                 AmountType = amountType
@@ -1131,15 +1131,16 @@ module Subscriptions =
                 EndDate = endDate
             }
 
-    type Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions =
+    type Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions =
         {
             /// Configuration options for setting up an eMandate
             [<Config.Form>]
-            MandateOptions: Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions option
+            MandateOptions:
+                Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions option
         }
 
-    type Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions with
-        static member New(?mandateOptions: Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions) =
+    type Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions with
+        static member New(?mandateOptions: Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions) =
             {
                 MandateOptions = mandateOptions
             }
@@ -1258,7 +1259,7 @@ module Subscriptions =
             SepaDebit: Choice<string,string> option
             /// This sub-hash contains details about the UPI payment method options to pass to the invoice’s PaymentIntent.
             [<Config.Form>]
-            Upi: Choice<Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions,string> option
+            Upi: Choice<Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions,string> option
             /// This sub-hash contains details about the ACH direct debit payment method options to pass to the invoice’s PaymentIntent.
             [<Config.Form>]
             UsBankAccount:
@@ -1266,7 +1267,7 @@ module Subscriptions =
         }
 
     type Create'PaymentSettingsPaymentMethodOptions with
-        static member New(?acssDebit: Choice<Create'PaymentSettingsPaymentMethodOptionsAcssDebitInvoicePaymentMethodOptions,string>, ?bancontact: Choice<Create'PaymentSettingsPaymentMethodOptionsBancontactInvoicePaymentMethodOptions,string>, ?billie: Choice<Create'PaymentSettingsPaymentMethodOptionsBillieSubscriptionPaymentMethodOptions,string>, ?blik: Choice<Create'PaymentSettingsPaymentMethodOptionsBlikSubscriptionPaymentMethodOptions,string>, ?card: Choice<Create'PaymentSettingsPaymentMethodOptionsCardSubscriptionPaymentMethodOptions,string>, ?customerBalance: Choice<Create'PaymentSettingsPaymentMethodOptionsCustomerBalanceInvoicePaymentMethodOptions,string>, ?konbini: Choice<string,string>, ?payto: Choice<Create'PaymentSettingsPaymentMethodOptionsPaytoInvoicePaymentMethodOptions,string>, ?pix: Choice<Create'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions,string>, ?sepaDebit: Choice<string,string>, ?upi: Choice<Create'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions,string>, ?usBankAccount: Choice<Create'PaymentSettingsPaymentMethodOptionsUsBankAccountInvoicePaymentMethodOptions,string>) =
+        static member New(?acssDebit: Choice<Create'PaymentSettingsPaymentMethodOptionsAcssDebitInvoicePaymentMethodOptions,string>, ?bancontact: Choice<Create'PaymentSettingsPaymentMethodOptionsBancontactInvoicePaymentMethodOptions,string>, ?billie: Choice<Create'PaymentSettingsPaymentMethodOptionsBillieSubscriptionPaymentMethodOptions,string>, ?blik: Choice<Create'PaymentSettingsPaymentMethodOptionsBlikSubscriptionPaymentMethodOptions,string>, ?card: Choice<Create'PaymentSettingsPaymentMethodOptionsCardSubscriptionPaymentMethodOptions,string>, ?customerBalance: Choice<Create'PaymentSettingsPaymentMethodOptionsCustomerBalanceInvoicePaymentMethodOptions,string>, ?konbini: Choice<string,string>, ?payto: Choice<Create'PaymentSettingsPaymentMethodOptionsPaytoInvoicePaymentMethodOptions,string>, ?pix: Choice<Create'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions,string>, ?sepaDebit: Choice<string,string>, ?upi: Choice<Create'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions,string>, ?usBankAccount: Choice<Create'PaymentSettingsPaymentMethodOptionsUsBankAccountInvoicePaymentMethodOptions,string>) =
             {
                 AcssDebit = acssDebit
                 Bancontact = bancontact
@@ -1327,6 +1328,7 @@ module Subscriptions =
         | Satispay
         | SepaCreditTransfer
         | SepaDebit
+        | Sequra
         | Sofort
         | Swish
         | Twint
@@ -1450,7 +1452,7 @@ module Subscriptions =
             /// A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
             [<Config.Form>]
             AddInvoiceItems: Create'AddInvoiceItems list option
-            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
             [<Config.Form>]
             ApplicationFeePercent: Choice<decimal,string> option
             /// Automatic tax settings for this subscription.
@@ -1632,6 +1634,7 @@ module Subscriptions =
 
     type CancelOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             SubscriptionExposedId: string
             /// Details about why this subscription was cancelled
@@ -1663,6 +1666,7 @@ module Subscriptions =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             SubscriptionExposedId: string
         }
@@ -1768,7 +1772,7 @@ module Subscriptions =
             /// The ID of the [Product](https://docs.stripe.com/api/products) that this [Price](https://docs.stripe.com/api/prices) will belong to.
             [<Config.Form>]
             Product: string option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Update'AddInvoiceItemsPriceDataTaxBehavior option
             /// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge or a negative integer representing the amount to credit to the customer.
@@ -2204,7 +2208,7 @@ module Subscriptions =
             /// The recurring components of a price such as `interval` and `interval_count`.
             [<Config.Form>]
             Recurring: Update'ItemsPriceDataRecurring option
-            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+            /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
             [<Config.Form>]
             TaxBehavior: Update'ItemsPriceDataTaxBehavior option
             /// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge.
@@ -2697,7 +2701,7 @@ module Subscriptions =
 
     type Update'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions =
         {
-            /// The number of seconds (between 10 and 1209600) after which Pix payment will expire. Defaults to 86400 seconds.
+            /// The number of seconds after PaymentIntent confirmation when the Pix expires (between 60 and 1209600, inclusive). If unspecified, defaults to 14400 seconds (4 hours).
             [<Config.Form>]
             ExpiresAfterSeconds: int option
             /// Configuration options for setting up a mandate
@@ -2713,11 +2717,11 @@ module Subscriptions =
                 MandateOptions = mandateOptions
             }
 
-    type Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType =
+    type Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType =
         | Fixed
         | Maximum
 
-    type Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions =
+    type Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions =
         {
             /// Amount to be charged for future payments.
             [<Config.Form>]
@@ -2725,7 +2729,7 @@ module Subscriptions =
             /// One of `fixed` or `maximum`. If `fixed`, the `amount` param refers to the exact amount to be charged in future payments. If `maximum`, the amount charged can be up to the value passed for the `amount` param.
             [<Config.Form>]
             AmountType:
-                Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType option
+                Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType option
             /// A description of the mandate or subscription that is meant to be displayed to the customer.
             [<Config.Form>]
             Description: string option
@@ -2734,8 +2738,8 @@ module Subscriptions =
             EndDate: DateTime option
         }
 
-    type Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions with
-        static member New(?amount: int, ?amountType: Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptionsAmountType, ?description: string, ?endDate: DateTime) =
+    type Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions with
+        static member New(?amount: int, ?amountType: Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptionsAmountType, ?description: string, ?endDate: DateTime) =
             {
                 Amount = amount
                 AmountType = amountType
@@ -2743,15 +2747,16 @@ module Subscriptions =
                 EndDate = endDate
             }
 
-    type Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions =
+    type Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions =
         {
             /// Configuration options for setting up an eMandate
             [<Config.Form>]
-            MandateOptions: Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions option
+            MandateOptions:
+                Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions option
         }
 
-    type Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions with
-        static member New(?mandateOptions: Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptionsMandateOptions) =
+    type Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions with
+        static member New(?mandateOptions: Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptionsMandateOptions) =
             {
                 MandateOptions = mandateOptions
             }
@@ -2870,7 +2875,7 @@ module Subscriptions =
             SepaDebit: Choice<string,string> option
             /// This sub-hash contains details about the UPI payment method options to pass to the invoice’s PaymentIntent.
             [<Config.Form>]
-            Upi: Choice<Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions,string> option
+            Upi: Choice<Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions,string> option
             /// This sub-hash contains details about the ACH direct debit payment method options to pass to the invoice’s PaymentIntent.
             [<Config.Form>]
             UsBankAccount:
@@ -2878,7 +2883,7 @@ module Subscriptions =
         }
 
     type Update'PaymentSettingsPaymentMethodOptions with
-        static member New(?acssDebit: Choice<Update'PaymentSettingsPaymentMethodOptionsAcssDebitInvoicePaymentMethodOptions,string>, ?bancontact: Choice<Update'PaymentSettingsPaymentMethodOptionsBancontactInvoicePaymentMethodOptions,string>, ?billie: Choice<Update'PaymentSettingsPaymentMethodOptionsBillieSubscriptionPaymentMethodOptions,string>, ?blik: Choice<Update'PaymentSettingsPaymentMethodOptionsBlikSubscriptionPaymentMethodOptions,string>, ?card: Choice<Update'PaymentSettingsPaymentMethodOptionsCardSubscriptionPaymentMethodOptions,string>, ?customerBalance: Choice<Update'PaymentSettingsPaymentMethodOptionsCustomerBalanceInvoicePaymentMethodOptions,string>, ?konbini: Choice<string,string>, ?payto: Choice<Update'PaymentSettingsPaymentMethodOptionsPaytoInvoicePaymentMethodOptions,string>, ?pix: Choice<Update'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions,string>, ?sepaDebit: Choice<string,string>, ?upi: Choice<Update'PaymentSettingsPaymentMethodOptionsUpiInvoicePaymentMethodOptions,string>, ?usBankAccount: Choice<Update'PaymentSettingsPaymentMethodOptionsUsBankAccountInvoicePaymentMethodOptions,string>) =
+        static member New(?acssDebit: Choice<Update'PaymentSettingsPaymentMethodOptionsAcssDebitInvoicePaymentMethodOptions,string>, ?bancontact: Choice<Update'PaymentSettingsPaymentMethodOptionsBancontactInvoicePaymentMethodOptions,string>, ?billie: Choice<Update'PaymentSettingsPaymentMethodOptionsBillieSubscriptionPaymentMethodOptions,string>, ?blik: Choice<Update'PaymentSettingsPaymentMethodOptionsBlikSubscriptionPaymentMethodOptions,string>, ?card: Choice<Update'PaymentSettingsPaymentMethodOptionsCardSubscriptionPaymentMethodOptions,string>, ?customerBalance: Choice<Update'PaymentSettingsPaymentMethodOptionsCustomerBalanceInvoicePaymentMethodOptions,string>, ?konbini: Choice<string,string>, ?payto: Choice<Update'PaymentSettingsPaymentMethodOptionsPaytoInvoicePaymentMethodOptions,string>, ?pix: Choice<Update'PaymentSettingsPaymentMethodOptionsPixSubscriptionPaymentMethodOptions,string>, ?sepaDebit: Choice<string,string>, ?upi: Choice<Update'PaymentSettingsPaymentMethodOptionsUpiSubscriptionPaymentMethodOptions,string>, ?usBankAccount: Choice<Update'PaymentSettingsPaymentMethodOptionsUsBankAccountInvoicePaymentMethodOptions,string>) =
             {
                 AcssDebit = acssDebit
                 Bancontact = bancontact
@@ -2939,6 +2944,7 @@ module Subscriptions =
         | Satispay
         | SepaCreditTransfer
         | SepaDebit
+        | Sequra
         | Sofort
         | Swish
         | Twint
@@ -3059,12 +3065,13 @@ module Subscriptions =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             SubscriptionExposedId: string
             /// A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
             [<Config.Form>]
             AddInvoiceItems: Update'AddInvoiceItems list option
-            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+            /// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
             [<Config.Form>]
             ApplicationFeePercent: Choice<decimal,string> option
             /// Automatic tax settings for this subscription. We recommend you only include this parameter when the existing value is being changed.
@@ -3094,7 +3101,7 @@ module Subscriptions =
             /// Number of days a customer has to pay invoices generated by this subscription. Valid only for subscriptions where `collection_method` is set to `send_invoice`.
             [<Config.Form>]
             DaysUntilDue: int option
-            /// ID of the default payment method for the subscription. It must belong to the customer associated with the subscription. This takes precedence over `default_source`. If neither are set, invoices will use the customer's [invoice_settings.default_payment_method](https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method) or [default_source](https://docs.stripe.com/api/customers/object#customer_object-default_source).
+            /// ID of the default payment method for the subscription. It must belong to the customer associated with the subscription. This takes precedence over `default_source`. If neither are set, invoices will use the customer's [invoice_settings.default_payment_method](https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method) or [default_source](https://docs.stripe.com/api/customers/object#customer_object-default_source). For subscriptions created by Checkout Sessions with Managed Payments enabled, you can't update this field directly through the API. Customers can update it through the Customer Portal.
             [<Config.Form>]
             DefaultPaymentMethod: string option
             /// ID of the default payment source for the subscription. It must belong to the customer associated with the subscription and be in a chargeable state. If `default_payment_method` is also set, `default_payment_method` will take precedence. If neither are set, invoices will use the customer's [invoice_settings.default_payment_method](https://docs.stripe.com/api/customers/object#customer_object-invoice_settings-default_payment_method) or [default_source](https://docs.stripe.com/api/customers/object#customer_object-default_source).
@@ -3214,7 +3221,7 @@ module Subscriptions =
         |> RestApi.postAsync<_, Subscription> settings (Map.empty) options
 
     ///<p>Cancels a customer’s subscription immediately. The customer won’t be charged again for the subscription. After it’s canceled, the subscription is largely immutable. You can still update its <a href="/metadata">metadata</a> and <code>cancellation_details</code>.</p>
-    ///<p>Any pending invoice items that you’ve created are still charged at the end of the period, unless manually <a href="/api/invoiceitems/delete">deleted</a>. If you’ve set the subscription to cancel at the end of the period, any pending prorations are also left in place and collected at the end of the period. But if the subscription is set to cancel immediately, pending prorations are removed if <code>invoice_now</code> and <code>prorate</code> are both set to false.</p>
+    ///<p>Pending invoice items are included on a final invoice if you generate one. Otherwise, they remain pending and can be billed on another invoice for the customer. To prevent billing, manually <a href="/api/invoiceitems/delete">delete</a> them. If you’ve set the subscription to cancel at the end of the period, any pending prorations are also left in place and collected at the end of the period. But if the subscription is set to cancel immediately, pending prorations are removed if <code>invoice_now</code> and <code>prorate</code> are both set to false.</p>
     ///<p>By default, upon subscription cancellation, Stripe stops automatic collection of all finalized invoices for the customer. This is intended to prevent unexpected payment attempts after the customer has canceled a subscription. However, you can resume automatic collection of the invoices manually after subscription cancellation to have us proceed. Or, you could check for unpaid invoices before allowing the customer to cancel the subscription at all.</p>
     let Cancel settings (options: CancelOptions) =
         $"/v1/subscriptions/{options.SubscriptionExposedId}"
@@ -3283,8 +3290,11 @@ module SubscriptionsSearch =
 module SubscriptionsDiscount =
 
     type DeleteDiscountOptions =
-        { [<Config.Path>]
-          SubscriptionExposedId: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            SubscriptionExposedId: string
+        }
 
     type DeleteDiscountOptions with
         static member New(subscriptionExposedId: string) =
@@ -3337,6 +3347,7 @@ module SubscriptionsMigrate =
 
     type MigrateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Subscription: string
             /// Controls how prorations and invoices for subscriptions are calculated and orchestrated.
@@ -3422,6 +3433,7 @@ module SubscriptionsPause =
 
     type PauseOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Subscription: string
             /// Controls what to bill for when pausing the subscription.
@@ -3483,6 +3495,7 @@ module SubscriptionsResume =
 
     type ResumeOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Subscription: string
             /// The billing cycle anchor that applies when the subscription is resumed. Either `now` or `unchanged`. The default is `now`. For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).

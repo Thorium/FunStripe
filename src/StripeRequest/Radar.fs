@@ -5,7 +5,7 @@ open System.Text.Json.Serialization
 open Stripe.Radar
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module RadarEarlyFraudWarnings =
 
     type ListOptions =
@@ -47,6 +47,7 @@ module RadarEarlyFraudWarnings =
 
     type RetrieveOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             EarlyFraudWarning: string
             /// Specifies which fields in the response should be expanded.
@@ -330,6 +331,13 @@ module RadarPaymentEvaluations =
                 StatementDescriptor = statementDescriptor
             }
 
+    type Create'RequestedSignals =
+        | Bot
+        | CardTesting
+        | EarlyFraudWarning
+        | FraudulentDispute
+        | FraudulentPayment
+
     type CreateOptions =
         {
             /// Details about the Client Device Metadata to associate with the payment evaluation.
@@ -347,16 +355,20 @@ module RadarPaymentEvaluations =
             /// Details about the payment.
             [<Config.Form>]
             PaymentDetails: Create'PaymentDetails
+            /// The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+            [<Config.Form>]
+            RequestedSignals: Create'RequestedSignals list option
         }
 
     type CreateOptions with
-        static member New(customerDetails: Create'CustomerDetails, paymentDetails: Create'PaymentDetails, ?clientDeviceMetadataDetails: Create'ClientDeviceMetadataDetails, ?expand: string list, ?metadata: Map<string, string>) =
+        static member New(customerDetails: Create'CustomerDetails, paymentDetails: Create'PaymentDetails, ?clientDeviceMetadataDetails: Create'ClientDeviceMetadataDetails, ?expand: string list, ?metadata: Map<string, string>, ?requestedSignals: Create'RequestedSignals list) =
             {
                 CustomerDetails = customerDetails
                 PaymentDetails = paymentDetails
                 ClientDeviceMetadataDetails = clientDeviceMetadataDetails
                 Expand = expand
                 Metadata = metadata
+                RequestedSignals = requestedSignals
             }
 
     ///<p>Request a Radar API fraud risk score from Stripe for a payment before sending it for external processor authorization.</p>
@@ -425,8 +437,11 @@ module RadarValueListItems =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Item: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Item: string
+        }
 
     type DeleteOptions with
         static member New(item: string) =
@@ -439,6 +454,7 @@ module RadarValueListItems =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Item: string
         }
@@ -555,8 +571,11 @@ module RadarValueLists =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          ValueList: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            ValueList: string
+        }
 
     type DeleteOptions with
         static member New(valueList: string) =
@@ -569,6 +588,7 @@ module RadarValueLists =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             ValueList: string
         }
@@ -582,6 +602,7 @@ module RadarValueLists =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             ValueList: string
             /// The name of the value list for use in rules.

@@ -5,7 +5,7 @@ open System.Text.Json.Serialization
 open Stripe.Terminal
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module TerminalConfigurations =
 
     type ListOptions =
@@ -89,6 +89,19 @@ module TerminalConfigurations =
                 Enabled = enabled
             }
 
+    type Create'ReaderSecurityReaderSecurity =
+        {
+            /// Passcode used to access a reader's admin menu.
+            [<Config.Form>]
+            AdminMenuPasscode: Choice<string,string> option
+        }
+
+    type Create'ReaderSecurityReaderSecurity with
+        static member New(?adminMenuPasscode: Choice<string,string>) =
+            {
+                AdminMenuPasscode = adminMenuPasscode
+            }
+
     type Create'RebootWindow =
         {
             /// Integer between 0 to 23 that represents the end hour of the reboot time window. The value must be different than the start_hour.
@@ -127,6 +140,19 @@ module TerminalConfigurations =
         }
 
     type Create'StripeS710 with
+        static member New(?splashscreen: Choice<string,string>) =
+            {
+                Splashscreen = splashscreen
+            }
+
+    type Create'StripeT600 =
+        {
+            /// A File ID representing an image you want to display on the reader.
+            [<Config.Form>]
+            Splashscreen: Choice<string,string> option
+        }
+
+    type Create'StripeT600 with
         static member New(?splashscreen: Choice<string,string>) =
             {
                 Splashscreen = splashscreen
@@ -733,7 +759,7 @@ module TerminalConfigurations =
 
     type Create'WifiWifiEnterpriseEapPeap =
         {
-            /// A File ID representing a PEM file containing the server certificate
+            /// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
             [<Config.Form>]
             CaCertificateFile: string option
             /// Password for connecting to the WiFi network
@@ -852,6 +878,9 @@ module TerminalConfigurations =
             /// Configurations for collecting transactions offline.
             [<Config.Form>]
             Offline: Choice<Create'OfflineOffline,string> option
+            /// Configurations for reader security settings.
+            [<Config.Form>]
+            ReaderSecurity: Choice<Create'ReaderSecurityReaderSecurity,string> option
             /// Reboot time settings for readers. that support customized reboot time configuration.
             [<Config.Form>]
             RebootWindow: Create'RebootWindow option
@@ -861,6 +890,9 @@ module TerminalConfigurations =
             /// An object containing device type specific settings for Stripe S710 readers.
             [<Config.Form>]
             StripeS710: Create'StripeS710 option
+            /// An object containing device type specific settings for Stripe T600 readers.
+            [<Config.Form>]
+            StripeT600: Create'StripeT600 option
             /// Tipping configurations for readers that support on-reader tips.
             [<Config.Form>]
             Tipping: Choice<Create'TippingTipping,string> option
@@ -885,7 +917,7 @@ module TerminalConfigurations =
         }
 
     type CreateOptions with
-        static member New(?bbposWisepad3: Create'BbposWisepad3, ?bbposWiseposE: Create'BbposWiseposE, ?cellular: Choice<Create'CellularCellular,string>, ?expand: string list, ?name: string, ?offline: Choice<Create'OfflineOffline,string>, ?rebootWindow: Create'RebootWindow, ?stripeS700: Create'StripeS700, ?stripeS710: Create'StripeS710, ?tipping: Choice<Create'TippingTipping,string>, ?verifoneM425: Create'VerifoneM425, ?verifoneP400: Create'VerifoneP400, ?verifoneP630: Create'VerifoneP630, ?verifoneUx700: Create'VerifoneUx700, ?verifoneV660p: Create'VerifoneV660p, ?wifi: Choice<Create'WifiWifi,string>) =
+        static member New(?bbposWisepad3: Create'BbposWisepad3, ?bbposWiseposE: Create'BbposWiseposE, ?cellular: Choice<Create'CellularCellular,string>, ?expand: string list, ?name: string, ?offline: Choice<Create'OfflineOffline,string>, ?readerSecurity: Choice<Create'ReaderSecurityReaderSecurity,string>, ?rebootWindow: Create'RebootWindow, ?stripeS700: Create'StripeS700, ?stripeS710: Create'StripeS710, ?stripeT600: Create'StripeT600, ?tipping: Choice<Create'TippingTipping,string>, ?verifoneM425: Create'VerifoneM425, ?verifoneP400: Create'VerifoneP400, ?verifoneP630: Create'VerifoneP630, ?verifoneUx700: Create'VerifoneUx700, ?verifoneV660p: Create'VerifoneV660p, ?wifi: Choice<Create'WifiWifi,string>) =
             {
                 BbposWisepad3 = bbposWisepad3
                 BbposWiseposE = bbposWiseposE
@@ -893,9 +925,11 @@ module TerminalConfigurations =
                 Expand = expand
                 Name = name
                 Offline = offline
+                ReaderSecurity = readerSecurity
                 RebootWindow = rebootWindow
                 StripeS700 = stripeS700
                 StripeS710 = stripeS710
+                StripeT600 = stripeT600
                 Tipping = tipping
                 VerifoneM425 = verifoneM425
                 VerifoneP400 = verifoneP400
@@ -906,8 +940,11 @@ module TerminalConfigurations =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Configuration: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Configuration: string
+        }
 
     type DeleteOptions with
         static member New(configuration: string) =
@@ -917,6 +954,7 @@ module TerminalConfigurations =
 
     type RetrieveOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Configuration: string
             /// Specifies which fields in the response should be expanded.
@@ -983,6 +1021,19 @@ module TerminalConfigurations =
                 Enabled = enabled
             }
 
+    type Update'ReaderSecurityReaderSecurity =
+        {
+            /// Passcode used to access a reader's admin menu.
+            [<Config.Form>]
+            AdminMenuPasscode: Choice<string,string> option
+        }
+
+    type Update'ReaderSecurityReaderSecurity with
+        static member New(?adminMenuPasscode: Choice<string,string>) =
+            {
+                AdminMenuPasscode = adminMenuPasscode
+            }
+
     type Update'RebootWindowRebootWindow =
         {
             /// Integer between 0 to 23 that represents the end hour of the reboot time window. The value must be different than the start_hour.
@@ -1021,6 +1072,19 @@ module TerminalConfigurations =
         }
 
     type Update'StripeS710StripeS710 with
+        static member New(?splashscreen: Choice<string,string>) =
+            {
+                Splashscreen = splashscreen
+            }
+
+    type Update'StripeT600StripeT600 =
+        {
+            /// A File ID representing an image you want to display on the reader.
+            [<Config.Form>]
+            Splashscreen: Choice<string,string> option
+        }
+
+    type Update'StripeT600StripeT600 with
         static member New(?splashscreen: Choice<string,string>) =
             {
                 Splashscreen = splashscreen
@@ -1627,7 +1691,7 @@ module TerminalConfigurations =
 
     type Update'WifiWifiEnterpriseEapPeap =
         {
-            /// A File ID representing a PEM file containing the server certificate
+            /// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
             [<Config.Form>]
             CaCertificateFile: string option
             /// Password for connecting to the WiFi network
@@ -1728,6 +1792,7 @@ module TerminalConfigurations =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Configuration: string
             /// An object containing device type specific settings for BBPOS WisePad 3 readers.
@@ -1748,6 +1813,9 @@ module TerminalConfigurations =
             /// Configurations for collecting transactions offline.
             [<Config.Form>]
             Offline: Choice<Update'OfflineOffline,string> option
+            /// Configurations for reader security settings.
+            [<Config.Form>]
+            ReaderSecurity: Choice<Update'ReaderSecurityReaderSecurity,string> option
             /// Reboot time settings for readers. that support customized reboot time configuration.
             [<Config.Form>]
             RebootWindow: Choice<Update'RebootWindowRebootWindow,string> option
@@ -1757,6 +1825,9 @@ module TerminalConfigurations =
             /// An object containing device type specific settings for Stripe S710 readers.
             [<Config.Form>]
             StripeS710: Choice<Update'StripeS710StripeS710,string> option
+            /// An object containing device type specific settings for Stripe T600 readers.
+            [<Config.Form>]
+            StripeT600: Choice<Update'StripeT600StripeT600,string> option
             /// Tipping configurations for readers that support on-reader tips.
             [<Config.Form>]
             Tipping: Choice<Update'TippingTipping,string> option
@@ -1781,7 +1852,7 @@ module TerminalConfigurations =
         }
 
     type UpdateOptions with
-        static member New(configuration: string, ?bbposWisepad3: Choice<Update'BbposWisepad3BbposWisePad3,string>, ?bbposWiseposE: Choice<Update'BbposWiseposEBbposWisePose,string>, ?cellular: Choice<Update'CellularCellular,string>, ?expand: string list, ?name: string, ?offline: Choice<Update'OfflineOffline,string>, ?rebootWindow: Choice<Update'RebootWindowRebootWindow,string>, ?stripeS700: Choice<Update'StripeS700StripeS700,string>, ?stripeS710: Choice<Update'StripeS710StripeS710,string>, ?tipping: Choice<Update'TippingTipping,string>, ?verifoneM425: Choice<Update'VerifoneM425VerifoneM425,string>, ?verifoneP400: Choice<Update'VerifoneP400VerifoneP400,string>, ?verifoneP630: Choice<Update'VerifoneP630VerifoneP630,string>, ?verifoneUx700: Choice<Update'VerifoneUx700VerifoneUx700,string>, ?verifoneV660p: Choice<Update'VerifoneV660pVerifoneV660p,string>, ?wifi: Choice<Update'WifiWifi,string>) =
+        static member New(configuration: string, ?bbposWisepad3: Choice<Update'BbposWisepad3BbposWisePad3,string>, ?bbposWiseposE: Choice<Update'BbposWiseposEBbposWisePose,string>, ?cellular: Choice<Update'CellularCellular,string>, ?expand: string list, ?name: string, ?offline: Choice<Update'OfflineOffline,string>, ?readerSecurity: Choice<Update'ReaderSecurityReaderSecurity,string>, ?rebootWindow: Choice<Update'RebootWindowRebootWindow,string>, ?stripeS700: Choice<Update'StripeS700StripeS700,string>, ?stripeS710: Choice<Update'StripeS710StripeS710,string>, ?stripeT600: Choice<Update'StripeT600StripeT600,string>, ?tipping: Choice<Update'TippingTipping,string>, ?verifoneM425: Choice<Update'VerifoneM425VerifoneM425,string>, ?verifoneP400: Choice<Update'VerifoneP400VerifoneP400,string>, ?verifoneP630: Choice<Update'VerifoneP630VerifoneP630,string>, ?verifoneUx700: Choice<Update'VerifoneUx700VerifoneUx700,string>, ?verifoneV660p: Choice<Update'VerifoneV660pVerifoneV660p,string>, ?wifi: Choice<Update'WifiWifi,string>) =
             {
                 Configuration = configuration
                 BbposWisepad3 = bbposWisepad3
@@ -1790,9 +1861,11 @@ module TerminalConfigurations =
                 Expand = expand
                 Name = name
                 Offline = offline
+                ReaderSecurity = readerSecurity
                 RebootWindow = rebootWindow
                 StripeS700 = stripeS700
                 StripeS710 = stripeS710
+                StripeT600 = stripeT600
                 Tipping = tipping
                 VerifoneM425 = verifoneM425
                 VerifoneP400 = verifoneP400
@@ -1853,10 +1926,272 @@ module TerminalConnectionTokens =
         $"/v1/terminal/connection_tokens"
         |> RestApi.postAsync<_, TerminalConnectionToken> settings (Map.empty) options
 
-module TerminalLocations =
+module TerminalDeployPlans =
 
     type ListOptions =
         {
+            /// The ID of DeviceDeployGroup that attaches with DeployPlans
+            [<Config.Query>]
+            DeviceDeployGroup: string option
+            /// A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+            [<Config.Query>]
+            EndingBefore: string option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+            [<Config.Query>]
+            Limit: int option
+            /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+            [<Config.Query>]
+            StartingAfter: string option
+            /// One or more current statuses of DeployPlans.
+            [<Config.Query>]
+            Status: string list option
+        }
+
+    type ListOptions with
+        static member New(?deviceDeployGroup: string, ?endingBefore: string, ?expand: string list, ?limit: int, ?startingAfter: string, ?status: string list) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
+                EndingBefore = endingBefore
+                Expand = expand
+                Limit = limit
+                StartingAfter = startingAfter
+                Status = status
+            }
+
+    type Create'MandatoryUpdateConfigurationDeferred =
+        {
+            /// A timestamp (measured in seconds since the Unix epoch) representing when the updates should be enforced.
+            [<Config.Form>]
+            MandatoryAt: DateTime option
+        }
+
+    type Create'MandatoryUpdateConfigurationDeferred with
+        static member New(?mandatoryAt: DateTime) =
+            {
+                MandatoryAt = mandatoryAt
+            }
+
+    type Create'MandatoryUpdateConfigurationType =
+        | Deferred
+        | Immediate
+        | Never
+
+    type Create'MandatoryUpdateConfiguration =
+        {
+            /// Configuration for updates that become mandatory at a specified future time.
+            [<Config.Form>]
+            Deferred: Create'MandatoryUpdateConfigurationDeferred option
+            /// Configuration for updates that become mandatory immediately.
+            [<Config.Form>]
+            Immediate: string option
+            /// Configuration for updates that never become mandatory.
+            [<Config.Form>]
+            Never: string option
+            /// The type of mandatory update configuration.
+            [<Config.Form>]
+            Type: Create'MandatoryUpdateConfigurationType option
+        }
+
+    type Create'MandatoryUpdateConfiguration with
+        static member New(?deferred: Create'MandatoryUpdateConfigurationDeferred, ?immediate: string, ?never: string, ?type': Create'MandatoryUpdateConfigurationType) =
+            {
+                Deferred = deferred
+                Immediate = immediate
+                Never = never
+                Type = type'
+            }
+
+    type Create'PreferredDeviceAssetsAndroidApk =
+        {
+            /// ID of the DeviceAsset for the app that launches automatically when the device starts
+            [<Config.Form>]
+            DefaultLaunchApp: string option
+        }
+
+    type Create'PreferredDeviceAssetsAndroidApk with
+        static member New(?defaultLaunchApp: string) =
+            {
+                DefaultLaunchApp = defaultLaunchApp
+            }
+
+    type Create'PreferredDeviceAssets =
+        {
+            /// Preferred Android APK device assets
+            [<Config.Form>]
+            AndroidApk: Create'PreferredDeviceAssetsAndroidApk option
+        }
+
+    type Create'PreferredDeviceAssets with
+        static member New(?androidApk: Create'PreferredDeviceAssetsAndroidApk) =
+            {
+                AndroidApk = androidApk
+            }
+
+    type CreateOptions =
+        {
+            /// Detailed explanation about changes introduced in the deploy plan
+            [<Config.Form>]
+            Description: string option
+            /// A list of IDs of DeviceAssetVersion objects to install.
+            [<Config.Form>]
+            DeviceAssetVersionsToInstall: string list option
+            /// A list of IDs of DeviceAsset objects to uninstall. Any version of this asset will be uninstalled.
+            [<Config.Form>]
+            DeviceAssetsToUninstall: string list option
+            /// The ID of DeviceDeployGroup to deploy asset versions to
+            [<Config.Form>]
+            DeviceDeployGroup: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// An object representing when updates should be enforced. Set `type` to `immediate`, `deferred`, or `never`.
+            [<Config.Form>]
+            MandatoryUpdateConfiguration: Create'MandatoryUpdateConfiguration
+            /// Brief explanation about changes introduced in the deploy plan
+            [<Config.Form>]
+            Name: string option
+            /// Preferred device assets to use for the deployment
+            [<Config.Form>]
+            PreferredDeviceAssets: Create'PreferredDeviceAssets option
+            /// Percentages that deploy plan should go through during rollout
+            [<Config.Form>]
+            RolloutPercentages: int list option
+        }
+
+    type CreateOptions with
+        static member New(deviceDeployGroup: string, mandatoryUpdateConfiguration: Create'MandatoryUpdateConfiguration, ?description: string, ?deviceAssetVersionsToInstall: string list, ?deviceAssetsToUninstall: string list, ?expand: string list, ?name: string, ?preferredDeviceAssets: Create'PreferredDeviceAssets, ?rolloutPercentages: int list) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
+                MandatoryUpdateConfiguration = mandatoryUpdateConfiguration
+                Description = description
+                DeviceAssetVersionsToInstall = deviceAssetVersionsToInstall
+                DeviceAssetsToUninstall = deviceAssetsToUninstall
+                Expand = expand
+                Name = name
+                PreferredDeviceAssets = preferredDeviceAssets
+                RolloutPercentages = rolloutPercentages
+            }
+
+    type RetrieveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeployPlan: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+        }
+
+    type RetrieveOptions with
+        static member New(deployPlan: string, ?expand: string list) =
+            {
+                DeployPlan = deployPlan
+                Expand = expand
+            }
+
+    ///<p>Returns a list of <code>DeployPlan</code> objects.</p>
+    let List settings (options: ListOptions) =
+        let qs = [("device_deploy_group", options.DeviceDeployGroup |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box); ("status", options.Status |> box)] |> Map.ofList
+        $"/v1/terminal/deploy_plans"
+        |> RestApi.getAsync<StripeList<TerminalDeployPlan>> settings qs
+
+    ///<p>Creates a new <code>DeployPlan</code> object.</p>
+    let Create settings (options: CreateOptions) =
+        $"/v1/terminal/deploy_plans"
+        |> RestApi.postAsync<_, TerminalDeployPlan> settings (Map.empty) options
+
+    ///<p>Retrieve a <code>DeployPlan</code> object.</p>
+    let Retrieve settings (options: RetrieveOptions) =
+        let qs = [("expand", options.Expand |> box)] |> Map.ofList
+        $"/v1/terminal/deploy_plans/{options.DeployPlan}"
+        |> RestApi.getAsync<TerminalDeployPlan> settings qs
+
+module TerminalDeployPlansActivate =
+
+    type ActivateOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeployPlan: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type ActivateOptions with
+        static member New(deployPlan: string, ?expand: string list) =
+            {
+                DeployPlan = deployPlan
+                Expand = expand
+            }
+
+    ///<p>Moving <code>DeployPlan</code> to activated state.</p>
+    let Activate settings (options: ActivateOptions) =
+        $"/v1/terminal/deploy_plans/{options.DeployPlan}/activate"
+        |> RestApi.postAsync<_, TerminalDeployPlan> settings (Map.empty) options
+
+module TerminalDeployPlansAdvance =
+
+    type AdvanceOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeployPlan: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// Rollout percentage to which the deploy plan should advance.
+            [<Config.Form>]
+            TargetRolloutPercentage: int
+        }
+
+    type AdvanceOptions with
+        static member New(deployPlan: string, targetRolloutPercentage: int, ?expand: string list) =
+            {
+                DeployPlan = deployPlan
+                TargetRolloutPercentage = targetRolloutPercentage
+                Expand = expand
+            }
+
+    ///<p>Advancing progress <code>DeployPlan</code> object to next rollout stage.</p>
+    let Advance settings (options: AdvanceOptions) =
+        $"/v1/terminal/deploy_plans/{options.DeployPlan}/advance"
+        |> RestApi.postAsync<_, TerminalDeployPlan> settings (Map.empty) options
+
+module TerminalDeployPlansPause =
+
+    type PauseOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeployPlan: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type PauseOptions with
+        static member New(deployPlan: string, ?expand: string list) =
+            {
+                DeployPlan = deployPlan
+                Expand = expand
+            }
+
+    ///<p>Moving <code>DeployPlan</code> to paused state.</p>
+    let Pause settings (options: PauseOptions) =
+        $"/v1/terminal/deploy_plans/{options.DeployPlan}/pause"
+        |> RestApi.postAsync<_, TerminalDeployPlan> settings (Map.empty) options
+
+module TerminalDeviceAssetVersions =
+
+    type ListOptions =
+        {
+            /// ID of this object's DeviceAsset
+            [<Config.Query>]
+            DeviceAsset: string
             /// A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
             [<Config.Query>]
             EndingBefore: string option
@@ -1872,8 +2207,534 @@ module TerminalLocations =
         }
 
     type ListOptions with
-        static member New(?endingBefore: string, ?expand: string list, ?limit: int, ?startingAfter: string) =
+        static member New(deviceAsset: string, ?endingBefore: string, ?expand: string list, ?limit: int, ?startingAfter: string) =
             {
+                DeviceAsset = deviceAsset
+                EndingBefore = endingBefore
+                Expand = expand
+                Limit = limit
+                StartingAfter = startingAfter
+            }
+
+    type Create'AppReview =
+        {
+            /// Optional instructions and test credentials for the app reviewer to complete review
+            [<Config.Form>]
+            Instructions: Choice<string,string> option
+        }
+
+    type Create'AppReview with
+        static member New(?instructions: Choice<string,string>) =
+            {
+                Instructions = instructions
+            }
+
+    type Create'CompatibleDeviceTypes =
+        | [<JsonPropertyName("stripe_s700")>] StripeS700
+        | [<JsonPropertyName("stripe_s700_devkit")>] StripeS700Devkit
+        | [<JsonPropertyName("stripe_s710")>] StripeS710
+        | [<JsonPropertyName("stripe_s710_devkit")>] StripeS710Devkit
+        | [<JsonPropertyName("stripe_t600")>] StripeT600
+        | [<JsonPropertyName("stripe_t600_devkit")>] StripeT600Devkit
+        | [<JsonPropertyName("verifone_ux700")>] VerifoneUx700
+        | [<JsonPropertyName("verifone_ux700_devkit")>] VerifoneUx700Devkit
+        | [<JsonPropertyName("verifone_v660p")>] VerifoneV660p
+        | [<JsonPropertyName("verifone_v660p_devkit")>] VerifoneV660pDevkit
+
+    type CreateOptions =
+        {
+            /// Field that contains app review related data
+            [<Config.Form>]
+            AppReview: Create'AppReview option
+            /// List of compatible device types for this object
+            [<Config.Form>]
+            CompatibleDeviceTypes: Create'CompatibleDeviceTypes list
+            /// ID of this object's DeviceAsset
+            [<Config.Form>]
+            DeviceAsset: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// ID of File object used to create this object
+            [<Config.Form>]
+            File: string
+        }
+
+    type CreateOptions with
+        static member New(compatibleDeviceTypes: Create'CompatibleDeviceTypes list, deviceAsset: string, file: string, ?appReview: Create'AppReview, ?expand: string list) =
+            {
+                CompatibleDeviceTypes = compatibleDeviceTypes
+                DeviceAsset = deviceAsset
+                File = file
+                AppReview = appReview
+                Expand = expand
+            }
+
+    type RetrieveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAssetVersion: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+        }
+
+    type RetrieveOptions with
+        static member New(deviceAssetVersion: string, ?expand: string list) =
+            {
+                DeviceAssetVersion = deviceAssetVersion
+                Expand = expand
+            }
+
+    type Update'AppReview =
+        {
+            /// Optional instructions and test credentials for the app reviewer to complete review
+            [<Config.Form>]
+            Instructions: Choice<string,string> option
+        }
+
+    type Update'AppReview with
+        static member New(?instructions: Choice<string,string>) =
+            {
+                Instructions = instructions
+            }
+
+    type UpdateOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAssetVersion: string
+            /// Field that contains app review related data
+            [<Config.Form>]
+            AppReview: Update'AppReview option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type UpdateOptions with
+        static member New(deviceAssetVersion: string, ?appReview: Update'AppReview, ?expand: string list) =
+            {
+                DeviceAssetVersion = deviceAssetVersion
+                AppReview = appReview
+                Expand = expand
+            }
+
+    ///<p>Returns a list of <code>DeviceAssetVersion</code> objects.</p>
+    let List settings (options: ListOptions) =
+        let qs = [("device_asset", options.DeviceAsset |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box)] |> Map.ofList
+        $"/v1/terminal/device_asset_versions"
+        |> RestApi.getAsync<StripeList<TerminalDeviceAssetVersion>> settings qs
+
+    ///<p>Creates a new <code>DeviceAssetVersion</code> object.</p>
+    let Create settings (options: CreateOptions) =
+        $"/v1/terminal/device_asset_versions"
+        |> RestApi.postAsync<_, TerminalDeviceAssetVersion> settings (Map.empty) options
+
+    ///<p>Retrieve a <code>DeviceAssetVersion</code> object.</p>
+    let Retrieve settings (options: RetrieveOptions) =
+        let qs = [("expand", options.Expand |> box)] |> Map.ofList
+        $"/v1/terminal/device_asset_versions/{options.DeviceAssetVersion}"
+        |> RestApi.getAsync<TerminalDeviceAssetVersion> settings qs
+
+    ///<p>Update a <code>DeviceAssetVersion</code> object.</p>
+    let Update settings (options: UpdateOptions) =
+        $"/v1/terminal/device_asset_versions/{options.DeviceAssetVersion}"
+        |> RestApi.postAsync<_, TerminalDeviceAssetVersion> settings (Map.empty) options
+
+module TerminalDeviceAssetVersionsArchive =
+
+    type ArchiveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAssetVersion: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type ArchiveOptions with
+        static member New(deviceAssetVersion: string, ?expand: string list) =
+            {
+                DeviceAssetVersion = deviceAssetVersion
+                Expand = expand
+            }
+
+    ///<p>Archives a <code>DeviceAssetVersion</code> object.</p>
+    let Archive settings (options: ArchiveOptions) =
+        $"/v1/terminal/device_asset_versions/{options.DeviceAssetVersion}/archive"
+        |> RestApi.postAsync<_, TerminalDeviceAssetVersion> settings (Map.empty) options
+
+module TerminalDeviceAssetVersionsUnarchive =
+
+    type UnarchiveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAssetVersion: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type UnarchiveOptions with
+        static member New(deviceAssetVersion: string, ?expand: string list) =
+            {
+                DeviceAssetVersion = deviceAssetVersion
+                Expand = expand
+            }
+
+    ///<p>Unarchives a <code>DeviceAssetVersion</code> object.</p>
+    let Unarchive settings (options: UnarchiveOptions) =
+        $"/v1/terminal/device_asset_versions/{options.DeviceAssetVersion}/unarchive"
+        |> RestApi.postAsync<_, TerminalDeviceAssetVersion> settings (Map.empty) options
+
+module TerminalDeviceAssets =
+
+    type ListOptions =
+        {
+            /// A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+            [<Config.Query>]
+            EndingBefore: string option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+            [<Config.Query>]
+            Limit: int option
+            /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+            [<Config.Query>]
+            StartingAfter: string option
+            /// The type of DeviceAssets to list
+            [<Config.Query>]
+            Type: string option
+        }
+
+    type ListOptions with
+        static member New(?endingBefore: string, ?expand: string list, ?limit: int, ?startingAfter: string, ?type': string) =
+            {
+                EndingBefore = endingBefore
+                Expand = expand
+                Limit = limit
+                StartingAfter = startingAfter
+                Type = type'
+            }
+
+    type Create'AndroidApk =
+        {
+            /// The app's Android application ID. Must contain at least two dot-separated segments, each starting with an ASCII letter and containing only ASCII letters, digits, or underscores. Must be 95 characters or fewer.
+            [<Config.Form>]
+            PackageName: string option
+        }
+
+    type Create'AndroidApk with
+        static member New(?packageName: string) =
+            {
+                PackageName = packageName
+            }
+
+    type Create'Type = | AndroidApk
+
+    type CreateOptions =
+        {
+            /// Metadata about the DeviceAsset if the type is android_apk
+            [<Config.Form>]
+            AndroidApk: Create'AndroidApk option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// Name of this DeviceAsset
+            [<Config.Form>]
+            Name: string
+            /// Type of this DeviceAsset
+            [<Config.Form>]
+            Type: Create'Type
+        }
+
+    type CreateOptions with
+        static member New(name: string, type': Create'Type, ?androidApk: Create'AndroidApk, ?expand: string list) =
+            {
+                Name = name
+                Type = type'
+                AndroidApk = androidApk
+                Expand = expand
+            }
+
+    type RetrieveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAsset: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+        }
+
+    type RetrieveOptions with
+        static member New(deviceAsset: string, ?expand: string list) =
+            {
+                DeviceAsset = deviceAsset
+                Expand = expand
+            }
+
+    ///<p>Returns a list of <code>DeviceAsset</code> objects.</p>
+    let List settings (options: ListOptions) =
+        let qs = [("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box); ("type", options.Type |> box)] |> Map.ofList
+        $"/v1/terminal/device_assets"
+        |> RestApi.getAsync<StripeList<TerminalDeviceAsset>> settings qs
+
+    ///<p>Creates a new <code>DeviceAsset</code> object.</p>
+    let Create settings (options: CreateOptions) =
+        $"/v1/terminal/device_assets"
+        |> RestApi.postAsync<_, TerminalDeviceAsset> settings (Map.empty) options
+
+    ///<p>Retrieve a <code>DeviceAsset</code> object.</p>
+    let Retrieve settings (options: RetrieveOptions) =
+        let qs = [("expand", options.Expand |> box)] |> Map.ofList
+        $"/v1/terminal/device_assets/{options.DeviceAsset}"
+        |> RestApi.getAsync<TerminalDeviceAsset> settings qs
+
+module TerminalDeviceAssetsArchive =
+
+    type ArchiveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAsset: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type ArchiveOptions with
+        static member New(deviceAsset: string, ?expand: string list) =
+            {
+                DeviceAsset = deviceAsset
+                Expand = expand
+            }
+
+    ///<p>Archives a <code>DeviceAsset</code> object.</p>
+    let Archive settings (options: ArchiveOptions) =
+        $"/v1/terminal/device_assets/{options.DeviceAsset}/archive"
+        |> RestApi.postAsync<_, TerminalDeviceAsset> settings (Map.empty) options
+
+module TerminalDeviceAssetsUnarchive =
+
+    type UnarchiveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceAsset: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+        }
+
+    type UnarchiveOptions with
+        static member New(deviceAsset: string, ?expand: string list) =
+            {
+                DeviceAsset = deviceAsset
+                Expand = expand
+            }
+
+    ///<p>Unarchives a <code>DeviceAsset</code> object.</p>
+    let Unarchive settings (options: UnarchiveOptions) =
+        $"/v1/terminal/device_assets/{options.DeviceAsset}/unarchive"
+        |> RestApi.postAsync<_, TerminalDeviceAsset> settings (Map.empty) options
+
+module TerminalDeviceDeployGroups =
+
+    type ListOptions =
+        {
+            /// Device type that maps to a deploy group
+            [<Config.Query>]
+            DeviceType: string option
+            /// A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+            [<Config.Query>]
+            EndingBefore: string option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+            /// Whether or not to return default device deploy groups
+            [<Config.Query>]
+            IsDefault: bool option
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+            [<Config.Query>]
+            Limit: int option
+            /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+            [<Config.Query>]
+            StartingAfter: string option
+        }
+
+    type ListOptions with
+        static member New(?deviceType: string, ?endingBefore: string, ?expand: string list, ?isDefault: bool, ?limit: int, ?startingAfter: string) =
+            {
+                DeviceType = deviceType
+                EndingBefore = endingBefore
+                Expand = expand
+                IsDefault = isDefault
+                Limit = limit
+                StartingAfter = startingAfter
+            }
+
+    type Create'CompatibleDeviceTypes =
+        | [<JsonPropertyName("stripe_s700")>] StripeS700
+        | [<JsonPropertyName("stripe_s700_devkit")>] StripeS700Devkit
+        | [<JsonPropertyName("stripe_s710")>] StripeS710
+        | [<JsonPropertyName("stripe_s710_devkit")>] StripeS710Devkit
+        | [<JsonPropertyName("stripe_t600")>] StripeT600
+        | [<JsonPropertyName("stripe_t600_devkit")>] StripeT600Devkit
+        | [<JsonPropertyName("verifone_ux700")>] VerifoneUx700
+        | [<JsonPropertyName("verifone_ux700_devkit")>] VerifoneUx700Devkit
+        | [<JsonPropertyName("verifone_v660p")>] VerifoneV660p
+        | [<JsonPropertyName("verifone_v660p_devkit")>] VerifoneV660pDevkit
+
+    type CreateOptions =
+        {
+            /// List of compatible device types for this device deploy group.
+            [<Config.Form>]
+            CompatibleDeviceTypes: Create'CompatibleDeviceTypes list
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// Whether or not this is the default device deploy group.
+            [<Config.Form>]
+            IsDefault: bool option
+            /// Name of the device deploy group.
+            [<Config.Form>]
+            Name: string
+        }
+
+    type CreateOptions with
+        static member New(compatibleDeviceTypes: Create'CompatibleDeviceTypes list, name: string, ?expand: string list, ?isDefault: bool) =
+            {
+                CompatibleDeviceTypes = compatibleDeviceTypes
+                Name = name
+                Expand = expand
+                IsDefault = isDefault
+            }
+
+    type DeleteOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceDeployGroup: string
+        }
+
+    type DeleteOptions with
+        static member New(deviceDeployGroup: string) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
+            }
+
+    type RetrieveOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceDeployGroup: string
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+        }
+
+    type RetrieveOptions with
+        static member New(deviceDeployGroup: string, ?expand: string list) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
+                Expand = expand
+            }
+
+    type Update'CompatibleDeviceTypes =
+        | [<JsonPropertyName("stripe_s700")>] StripeS700
+        | [<JsonPropertyName("stripe_s700_devkit")>] StripeS700Devkit
+        | [<JsonPropertyName("stripe_s710")>] StripeS710
+        | [<JsonPropertyName("stripe_s710_devkit")>] StripeS710Devkit
+        | [<JsonPropertyName("stripe_t600")>] StripeT600
+        | [<JsonPropertyName("stripe_t600_devkit")>] StripeT600Devkit
+        | [<JsonPropertyName("verifone_ux700")>] VerifoneUx700
+        | [<JsonPropertyName("verifone_ux700_devkit")>] VerifoneUx700Devkit
+        | [<JsonPropertyName("verifone_v660p")>] VerifoneV660p
+        | [<JsonPropertyName("verifone_v660p_devkit")>] VerifoneV660pDevkit
+
+    type UpdateOptions =
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            DeviceDeployGroup: string
+            /// List of compatible device types for this device deploy group.
+            [<Config.Form>]
+            CompatibleDeviceTypes: Update'CompatibleDeviceTypes list option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Form>]
+            Expand: string list option
+            /// Name of the device deploy group.
+            [<Config.Form>]
+            Name: string option
+        }
+
+    type UpdateOptions with
+        static member New(deviceDeployGroup: string, ?compatibleDeviceTypes: Update'CompatibleDeviceTypes list, ?expand: string list, ?name: string) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
+                CompatibleDeviceTypes = compatibleDeviceTypes
+                Expand = expand
+                Name = name
+            }
+
+    ///<p>Returns a list of <code>DeviceDeployGroup</code> objects.</p>
+    let List settings (options: ListOptions) =
+        let qs = [("device_type", options.DeviceType |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("is_default", options.IsDefault |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box)] |> Map.ofList
+        $"/v1/terminal/device_deploy_groups"
+        |> RestApi.getAsync<StripeList<TerminalDeviceDeployGroup>> settings qs
+
+    ///<p>Creates a new <code>DeviceDeployGroup</code> object.</p>
+    let Create settings (options: CreateOptions) =
+        $"/v1/terminal/device_deploy_groups"
+        |> RestApi.postAsync<_, TerminalDeviceDeployGroup> settings (Map.empty) options
+
+    ///<p>Deletes a <code>DeviceDeployGroup</code> object. Remove all location assignments from the deploy group before deleting it.</p>
+    let Delete settings (options: DeleteOptions) =
+        $"/v1/terminal/device_deploy_groups/{options.DeviceDeployGroup}"
+        |> RestApi.deleteAsync<DeletedTerminalDeviceDeployGroup> settings (Map.empty)
+
+    ///<p>Retrieves a <code>DeviceDeployGroup</code> object.</p>
+    let Retrieve settings (options: RetrieveOptions) =
+        let qs = [("expand", options.Expand |> box)] |> Map.ofList
+        $"/v1/terminal/device_deploy_groups/{options.DeviceDeployGroup}"
+        |> RestApi.getAsync<TerminalDeviceDeployGroup> settings qs
+
+    ///<p>Updates a new <code>DeviceDeployGroup</code> object.</p>
+    let Update settings (options: UpdateOptions) =
+        $"/v1/terminal/device_deploy_groups/{options.DeviceDeployGroup}"
+        |> RestApi.postAsync<_, TerminalDeviceDeployGroup> settings (Map.empty) options
+
+module TerminalLocations =
+
+    type ListOptions =
+        {
+            /// If present, filter locations by DeviceDeployGroup ID.
+            [<Config.Query>]
+            DeviceDeployGroup: string option
+            /// A cursor for use in pagination. `ending_before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, starting with `obj_bar`, your subsequent call can include `ending_before=obj_bar` in order to fetch the previous page of the list.
+            [<Config.Query>]
+            EndingBefore: string option
+            /// Specifies which fields in the response should be expanded.
+            [<Config.Query>]
+            Expand: string list option
+            /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 10.
+            [<Config.Query>]
+            Limit: int option
+            /// A cursor for use in pagination. `starting_after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with `obj_foo`, your subsequent call can include `starting_after=obj_foo` in order to fetch the next page of the list.
+            [<Config.Query>]
+            StartingAfter: string option
+        }
+
+    type ListOptions with
+        static member New(?deviceDeployGroup: string, ?endingBefore: string, ?expand: string list, ?limit: int, ?startingAfter: string) =
+            {
+                DeviceDeployGroup = deviceDeployGroup
                 EndingBefore = endingBefore
                 Expand = expand
                 Limit = limit
@@ -2037,8 +2898,11 @@ module TerminalLocations =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Location: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Location: string
+        }
 
     type DeleteOptions with
         static member New(location: string) =
@@ -2051,6 +2915,7 @@ module TerminalLocations =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Location: string
         }
@@ -2171,6 +3036,7 @@ module TerminalLocations =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Location: string
             /// The full address of the location. You can't change the location's `country`. If you need to modify the `country` field, create a new `Location` object and re-register any existing readers to that location.
@@ -2185,6 +3051,9 @@ module TerminalLocations =
             /// The ID of a configuration that will be used to customize all readers in this location.
             [<Config.Form>]
             ConfigurationOverrides: Choice<string,string> option
+            /// An array of device deploy groups.
+            [<Config.Form>]
+            DeviceDeployGroups: Choice<string list,string> option
             /// A name for the location.
             [<Config.Form>]
             DisplayName: Choice<string,string> option
@@ -2206,13 +3075,14 @@ module TerminalLocations =
         }
 
     type UpdateOptions with
-        static member New(location: string, ?address: Update'Address, ?addressKana: Update'AddressKana, ?addressKanji: Update'AddressKanji, ?configurationOverrides: Choice<string,string>, ?displayName: Choice<string,string>, ?displayNameKana: Choice<string,string>, ?displayNameKanji: Choice<string,string>, ?expand: string list, ?metadata: Map<string, string>, ?phone: Choice<string,string>) =
+        static member New(location: string, ?address: Update'Address, ?addressKana: Update'AddressKana, ?addressKanji: Update'AddressKanji, ?configurationOverrides: Choice<string,string>, ?deviceDeployGroups: Choice<string list,string>, ?displayName: Choice<string,string>, ?displayNameKana: Choice<string,string>, ?displayNameKanji: Choice<string,string>, ?expand: string list, ?metadata: Map<string, string>, ?phone: Choice<string,string>) =
             {
                 Location = location
                 Address = address
                 AddressKana = addressKana
                 AddressKanji = addressKanji
                 ConfigurationOverrides = configurationOverrides
+                DeviceDeployGroups = deviceDeployGroups
                 DisplayName = displayName
                 DisplayNameKana = displayNameKana
                 DisplayNameKanji = displayNameKanji
@@ -2223,7 +3093,7 @@ module TerminalLocations =
 
     ///<p>Returns a list of <code>Location</code> objects.</p>
     let List settings (options: ListOptions) =
-        let qs = [("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box)] |> Map.ofList
+        let qs = [("device_deploy_group", options.DeviceDeployGroup |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("starting_after", options.StartingAfter |> box)] |> Map.ofList
         $"/v1/terminal/locations"
         |> RestApi.getAsync<StripeList<TerminalLocation>> settings qs
 
@@ -2308,7 +3178,8 @@ module TerminalOnboardingLinks =
                 OnBehalfOf = onBehalfOf
             }
 
-    ///<p>Creates a new <code>OnboardingLink</code> object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.</p>
+    ///<p>Creates a new <code>OnboardingLink</code> object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+    ///The returned URL expires 30 minutes after creation.</p>
     let Create settings (options: CreateOptions) =
         $"/v1/terminal/onboarding_links"
         |> RestApi.postAsync<_, TerminalOnboardingLink> settings (Map.empty) options
@@ -2317,6 +3188,12 @@ module TerminalReaders =
 
     type ListOptions =
         {
+            /// Filters readers by deployment details
+            [<Config.Query>]
+            DeploymentDetails: Map<string, string> option
+            /// Filters readers by device deploy group
+            [<Config.Query>]
+            DeviceDeployGroup: string option
             /// Filters readers by device type
             [<Config.Query>]
             DeviceType: string option
@@ -2344,8 +3221,10 @@ module TerminalReaders =
         }
 
     type ListOptions with
-        static member New(?deviceType: string, ?endingBefore: string, ?expand: string list, ?limit: int, ?location: string, ?serialNumber: string, ?startingAfter: string, ?status: string) =
+        static member New(?deploymentDetails: Map<string, string>, ?deviceDeployGroup: string, ?deviceType: string, ?endingBefore: string, ?expand: string list, ?limit: int, ?location: string, ?serialNumber: string, ?startingAfter: string, ?status: string) =
             {
+                DeploymentDetails = deploymentDetails
+                DeviceDeployGroup = deviceDeployGroup
                 DeviceType = deviceType
                 EndingBefore = endingBefore
                 Expand = expand
@@ -2386,8 +3265,11 @@ module TerminalReaders =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          Reader: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            Reader: string
+        }
 
     type DeleteOptions with
         static member New(reader: string) =
@@ -2400,6 +3282,7 @@ module TerminalReaders =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
         }
@@ -2413,6 +3296,7 @@ module TerminalReaders =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -2437,7 +3321,7 @@ module TerminalReaders =
 
     ///<p>Returns a list of <code>Reader</code> objects.</p>
     let List settings (options: ListOptions) =
-        let qs = [("device_type", options.DeviceType |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("location", options.Location |> box); ("serial_number", options.SerialNumber |> box); ("starting_after", options.StartingAfter |> box); ("status", options.Status |> box)] |> Map.ofList
+        let qs = [("deployment_details", options.DeploymentDetails |> box); ("device_deploy_group", options.DeviceDeployGroup |> box); ("device_type", options.DeviceType |> box); ("ending_before", options.EndingBefore |> box); ("expand", options.Expand |> box); ("limit", options.Limit |> box); ("location", options.Location |> box); ("serial_number", options.SerialNumber |> box); ("starting_after", options.StartingAfter |> box); ("status", options.Status |> box)] |> Map.ofList
         $"/v1/terminal/readers"
         |> RestApi.getAsync<StripeList<TerminalReader>> settings qs
 
@@ -2466,6 +3350,7 @@ module TerminalReadersCancelAction =
 
     type CancelActionOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -2614,6 +3499,7 @@ module TerminalReadersCollectInputs =
 
     type CollectInputsOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -2688,6 +3574,7 @@ module TerminalReadersCollectPaymentMethod =
 
     type CollectPaymentMethodOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Configuration overrides for this collection, such as tipping, surcharging, and customer cancellation settings.
@@ -2732,6 +3619,7 @@ module TerminalReadersConfirmPaymentIntent =
 
     type ConfirmPaymentIntentOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Configuration overrides for this confirmation, such as surcharge settings and return URL.
@@ -2810,6 +3698,7 @@ module TerminalReadersProcessPaymentIntent =
 
     type ProcessPaymentIntentOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Specifies which fields in the response should be expanded.
@@ -2859,6 +3748,7 @@ module TerminalReadersProcessSetupIntent =
 
     type ProcessSetupIntentOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.
@@ -2907,6 +3797,7 @@ module TerminalReadersRefundPayment =
 
     type RefundPaymentOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// A positive integer in __cents__ representing how much of this charge to refund.
@@ -3006,6 +3897,7 @@ module TerminalReadersSetReaderDisplay =
 
     type SetReaderDisplayOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             Reader: string
             /// Cart details to display on the reader screen, including line items, amounts, and currency.

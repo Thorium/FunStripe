@@ -5,7 +5,7 @@ open System.Text.Json.Serialization
 open Stripe.WebhookEndpoint
 open System
 
-[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.0.0")>]
+[<System.CodeDom.Compiler.GeneratedCode("FunStripe", "3.1.0")>]
 module WebhookEndpoints =
 
     type ListOptions =
@@ -162,6 +162,9 @@ module WebhookEndpoints =
         | [<JsonPropertyName("2026-07-29.dahlia")>] Numeric20260729Dahlia
         | [<JsonPropertyName("2026-08-26.dahlia")>] Numeric20260826Dahlia
         | [<JsonPropertyName("2026-09-30.endive")>] Numeric20260930Endive
+        | [<JsonPropertyName("2026-10-28.endive")>] Numeric20261028Endive
+        | [<JsonPropertyName("2026-11-18.endive")>] Numeric20261118Endive
+        | [<JsonPropertyName("2026-12-16.endive")>] Numeric20261216Endive
 
     type Create'EnabledEvents =
         | Asterix
@@ -387,14 +390,26 @@ module WebhookEndpoints =
         | [<JsonPropertyName("tax.settings.updated")>] TaxSettingsUpdated
         | [<JsonPropertyName("tax_rate.created")>] TaxRateCreated
         | [<JsonPropertyName("tax_rate.updated")>] TaxRateUpdated
+        | [<JsonPropertyName("terminal.device_asset_version.app_review_approved")>] TerminalDeviceAssetVersionAppReviewApproved
+        | [<JsonPropertyName("terminal.device_asset_version.app_review_rejected")>] TerminalDeviceAssetVersionAppReviewRejected
         | [<JsonPropertyName("terminal.reader.action_failed")>] TerminalReaderActionFailed
         | [<JsonPropertyName("terminal.reader.action_succeeded")>] TerminalReaderActionSucceeded
         | [<JsonPropertyName("terminal.reader.action_updated")>] TerminalReaderActionUpdated
+        | [<JsonPropertyName("terminal.reader.deployment_deferred")>] TerminalReaderDeploymentDeferred
+        | [<JsonPropertyName("terminal.reader.deployment_failed")>] TerminalReaderDeploymentFailed
+        | [<JsonPropertyName("terminal.reader.deployment_succeeded")>] TerminalReaderDeploymentSucceeded
         | [<JsonPropertyName("test_helpers.test_clock.advancing")>] TestHelpersTestClockAdvancing
         | [<JsonPropertyName("test_helpers.test_clock.created")>] TestHelpersTestClockCreated
         | [<JsonPropertyName("test_helpers.test_clock.deleted")>] TestHelpersTestClockDeleted
         | [<JsonPropertyName("test_helpers.test_clock.internal_failure")>] TestHelpersTestClockInternalFailure
         | [<JsonPropertyName("test_helpers.test_clock.ready")>] TestHelpersTestClockReady
+        | [<JsonPropertyName("three_d_secure.authentication.canceled")>] ThreeDSecureAuthenticationCanceled
+        | [<JsonPropertyName("three_d_secure.authentication.challenge_started")>] ThreeDSecureAuthenticationChallengeStarted
+        | [<JsonPropertyName("three_d_secure.authentication.errored")>] ThreeDSecureAuthenticationErrored
+        | [<JsonPropertyName("three_d_secure.authentication.failed")>] ThreeDSecureAuthenticationFailed
+        | [<JsonPropertyName("three_d_secure.authentication.requires_challenge")>] ThreeDSecureAuthenticationRequiresChallenge
+        | [<JsonPropertyName("three_d_secure.authentication.requires_submission")>] ThreeDSecureAuthenticationRequiresSubmission
+        | [<JsonPropertyName("three_d_secure.authentication.succeeded")>] ThreeDSecureAuthenticationSucceeded
         | [<JsonPropertyName("topup.canceled")>] TopupCanceled
         | [<JsonPropertyName("topup.created")>] TopupCreated
         | [<JsonPropertyName("topup.failed")>] TopupFailed
@@ -472,8 +487,11 @@ module WebhookEndpoints =
             }
 
     type DeleteOptions =
-        { [<Config.Path>]
-          WebhookEndpoint: string }
+        {
+            /// Unique identifier for the object.
+            [<Config.Path>]
+            WebhookEndpoint: string
+        }
 
     type DeleteOptions with
         static member New(webhookEndpoint: string) =
@@ -486,6 +504,7 @@ module WebhookEndpoints =
             /// Specifies which fields in the response should be expanded.
             [<Config.Query>]
             Expand: string list option
+            /// Unique identifier for the object.
             [<Config.Path>]
             WebhookEndpoint: string
         }
@@ -721,14 +740,26 @@ module WebhookEndpoints =
         | [<JsonPropertyName("tax.settings.updated")>] TaxSettingsUpdated
         | [<JsonPropertyName("tax_rate.created")>] TaxRateCreated
         | [<JsonPropertyName("tax_rate.updated")>] TaxRateUpdated
+        | [<JsonPropertyName("terminal.device_asset_version.app_review_approved")>] TerminalDeviceAssetVersionAppReviewApproved
+        | [<JsonPropertyName("terminal.device_asset_version.app_review_rejected")>] TerminalDeviceAssetVersionAppReviewRejected
         | [<JsonPropertyName("terminal.reader.action_failed")>] TerminalReaderActionFailed
         | [<JsonPropertyName("terminal.reader.action_succeeded")>] TerminalReaderActionSucceeded
         | [<JsonPropertyName("terminal.reader.action_updated")>] TerminalReaderActionUpdated
+        | [<JsonPropertyName("terminal.reader.deployment_deferred")>] TerminalReaderDeploymentDeferred
+        | [<JsonPropertyName("terminal.reader.deployment_failed")>] TerminalReaderDeploymentFailed
+        | [<JsonPropertyName("terminal.reader.deployment_succeeded")>] TerminalReaderDeploymentSucceeded
         | [<JsonPropertyName("test_helpers.test_clock.advancing")>] TestHelpersTestClockAdvancing
         | [<JsonPropertyName("test_helpers.test_clock.created")>] TestHelpersTestClockCreated
         | [<JsonPropertyName("test_helpers.test_clock.deleted")>] TestHelpersTestClockDeleted
         | [<JsonPropertyName("test_helpers.test_clock.internal_failure")>] TestHelpersTestClockInternalFailure
         | [<JsonPropertyName("test_helpers.test_clock.ready")>] TestHelpersTestClockReady
+        | [<JsonPropertyName("three_d_secure.authentication.canceled")>] ThreeDSecureAuthenticationCanceled
+        | [<JsonPropertyName("three_d_secure.authentication.challenge_started")>] ThreeDSecureAuthenticationChallengeStarted
+        | [<JsonPropertyName("three_d_secure.authentication.errored")>] ThreeDSecureAuthenticationErrored
+        | [<JsonPropertyName("three_d_secure.authentication.failed")>] ThreeDSecureAuthenticationFailed
+        | [<JsonPropertyName("three_d_secure.authentication.requires_challenge")>] ThreeDSecureAuthenticationRequiresChallenge
+        | [<JsonPropertyName("three_d_secure.authentication.requires_submission")>] ThreeDSecureAuthenticationRequiresSubmission
+        | [<JsonPropertyName("three_d_secure.authentication.succeeded")>] ThreeDSecureAuthenticationSucceeded
         | [<JsonPropertyName("topup.canceled")>] TopupCanceled
         | [<JsonPropertyName("topup.created")>] TopupCreated
         | [<JsonPropertyName("topup.failed")>] TopupFailed
@@ -770,6 +801,7 @@ module WebhookEndpoints =
 
     type UpdateOptions =
         {
+            /// Unique identifier for the object.
             [<Config.Path>]
             WebhookEndpoint: string
             /// An optional description of what the webhook is used for.
